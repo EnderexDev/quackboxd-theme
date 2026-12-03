@@ -1,7 +1,9 @@
 /* Quackboxd app: rules only the Android app needs, on top of the extension's theme.css.
    html.lbx-app is set by the app's injected script, so nothing here reaches the desktop site.
    The app also rewrites the fixed colours of Letterboxd's own CSS (CssRecolor.java), which is
-   where most of the mobile layout's recolour happens. */
+   where most of the mobile layout's recolour happens.
+   A commit that changes this file, theme.css or content.js reaches installed phones on their
+   next start (android/publish-theme.mjs, run by the post-commit hook). */
 
 /* .button-neue paints rgb(from var(--surface-color) r g b / 1): the alpha of theme.css's
    translucent button surfaces is dropped and they turn solid white. Opaque greys instead. */
