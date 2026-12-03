@@ -277,7 +277,9 @@ html:not(.lbx-off) {
     transition: background 250ms var(--lbx-ease), border-color 250ms var(--lbx-ease);
   }
 
-  /* After a little scroll (content.js adds lbx-scrolled) the bar gets denser and a hairline. */
+  /* After a little scroll (content.js adds lbx-scrolled) the bar gets denser and a hairline.
+     Visual only: a height change here shifts the page, the browser's scroll anchoring moves
+     scrollY back by the same amount, and near the top the class flipped about 10 times in 4 s. */
   &.lbx-scrolled #header .site-header-bg {
     background: rgba(10, 10, 12, 0.82);
     border-bottom-color: var(--lbx-line);
@@ -293,11 +295,6 @@ html:not(.lbx-off) {
     margin: 0;
     padding: 0 28px;
     position: relative;
-    transition: height 250ms var(--lbx-ease);
-  }
-
-  &.lbx-scrolled #header > section {
-    height: 52px;
   }
 
   & #header > section > *,
@@ -423,7 +420,9 @@ html:not(.lbx-off) {
     flex: 1 1 0;
     display: flex;
     justify-content: flex-end;
-    min-width: 0;
+    /* On a narrow window the logo gives up its room first; the field never grows past its form,
+       so it never covers the Watchlist link (it did from 1100 to 1280px wide). */
+    min-width: 150px;
     width: auto;
     visibility: visible;
     pointer-events: auto;
@@ -438,6 +437,8 @@ html:not(.lbx-off) {
     position: relative;
     display: flex;
     align-items: center;
+    min-width: 0;
+    max-width: 100%;
     margin: 0;
     padding: 0;
   }
@@ -463,6 +464,7 @@ html:not(.lbx-off) {
 
   & #header #search-q {
     width: 170px;
+    max-width: 100%;
     height: 34px;
     padding: 0 14px 0 34px;
     border-radius: 999px;
@@ -493,6 +495,28 @@ html:not(.lbx-off) {
     width: 34px;
     padding: 0;
     justify-content: center;
+  }
+
+  /* Friends' activity: two people instead of Letterboxd's lightning, centred in the circle
+     (the sprite icon sat 2px high and 1px left). Our own mask, coloured like the page links. */
+  & #header .main-nav .navitem.main-nav-activity > .navlink .icon {
+    position: static;
+    top: auto;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    background: var(--lbx-soft);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.6'/%3E%3Cpath d='M2.5 20c0-3.6 2.9-6.2 6.5-6.2s6.5 2.6 6.5 6.2'/%3E%3Cpath d='M15.5 4.6a3.6 3.6 0 0 1 0 6.8'/%3E%3Cpath d='M18 14.2c2.2.7 3.5 2.9 3.5 5.8'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.6'/%3E%3Cpath d='M2.5 20c0-3.6 2.9-6.2 6.5-6.2s6.5 2.6 6.5 6.2'/%3E%3Cpath d='M15.5 4.6a3.6 3.6 0 0 1 0 6.8'/%3E%3Cpath d='M18 14.2c2.2.7 3.5 2.9 3.5 5.8'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: background 180ms var(--lbx-ease);
+  }
+
+  & #header .main-nav .navitem.main-nav-activity > .navlink:hover .icon {
+    background: #fff;
+  }
+
+  & #header .main-nav .navitem.main-nav-activity.selected > .navlink .icon {
+    background: var(--lbx-accent);
   }
 
   & #header [data-component-class="AddMenu"] {
@@ -695,11 +719,60 @@ html:not(.lbx-off) {
     background: var(--lbx-on-accent);
   }
 
-  & #header .add-menu-wrapper {
+  /* The pill (Log + arrow) is the menu's anchor, so the menu lines up with its right edge. */
+  & #header [data-component-class="AddMenu"] {
     position: relative;
   }
 
+  /* Letterboxd sizes it 24px, narrower than the arrow (30px): the pill's right edge, which the
+     menu aligns to, fell 6px short of the arrow's. */
+  & #header .add-menu-wrapper {
+    position: static;
+    flex: none;
+    width: auto;
+  }
+
+  /* The arrow's menu: a dropdown under the pill, right edges aligned, never over the button. */
+  & #header #add-menu {
+    top: calc(100% + 8px);
+    right: 0;
+    left: auto;
+    min-width: 190px;
+    margin: 0;
+    padding: 6px;
+    animation: lbx-drop 180ms var(--lbx-ease);
+  }
+
+  & #header #add-menu li {
+    float: none;
+    width: auto;
+    border: 0;
+    background: none;
+  }
+
+  & #header #add-menu li a,
+  & #header #add-menu li button {
+    display: block;
+    padding: 8px 12px;
+    border-radius: var(--lbx-r-sm);
+    font: 500 13px var(--lbx-font);
+    white-space: nowrap;
+    background: none;
+  }
+
+  & #header #add-menu li a:hover,
+  & #header #add-menu li button:hover {
+    background: var(--lbx-s2);
+  }
+
+  /* Hover keeps the light yellow while the mouse is on it; open, the arrow stays the pill's yellow. */
+  & #header #add-menu-button.add-menu-button-active {
+    background: var(--lbx-accent);
+  }
+
+  /* Relative, so its chevron (an absolute .toggle) stays in it now that the wrapper is static. */
   & #header #add-menu-button {
+    position: relative;
     width: 30px;
     height: 34px;
     padding: 0;
@@ -716,8 +789,7 @@ html:not(.lbx-off) {
   }
 
   & #header #add-new-button:hover,
-  & #header #add-menu-button:hover,
-  & #header #add-menu-button.add-menu-button-active {
+  & #header #add-menu-button:hover {
     background: #ffe27a;
   }
 
@@ -767,9 +839,12 @@ html:not(.lbx-off) {
     border-radius: 10px;
   }
 
-  & .poster-list:not(.-single) .film-poster:hover,
-  & .grid .film-poster:hover,
-  & .poster-grid .film-poster:hover {
+  /* The lift is read from the poster's parent (a wrapper of the same size that stays put): with
+     :hover on the poster itself, a cursor near its bottom edge fell off the lifted poster, the
+     hover ended, the poster dropped back under it, and it flipped about 4 times in 3 s. */
+  & .poster-list:not(.-single) :hover > .film-poster,
+  & .grid :hover > .film-poster,
+  & .poster-grid :hover > .film-poster {
     transform: translateY(-3px);
     box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
   }
@@ -1305,6 +1380,18 @@ html:not(.lbx-off) {
     background: var(--lbx-glass-strong);
     border-radius: var(--lbx-r-sm);
     font-family: var(--lbx-font);
+  }
+
+  /* Letterboxd's poster tooltip (jQuery twipsy, on body) writes its left/top in screen pixels,
+     and the page zoom scaled them again (119px off at 1.35). The box undoes the zoom so its
+     pixels are screen pixels; its content takes the zoom back so the text keeps the page's size.
+     content.js then centres it on its target (the script mixes zoomed and unzoomed sizes). */
+  & .twipsy {
+    zoom: calc(1 / var(--lbx-zoom, 1));
+  }
+
+  & .twipsy > * {
+    zoom: var(--lbx-zoom, 1);
   }
 
   /* ---------- Greens and blues Letterboxd writes as fixed colours (not variables) ---------- */

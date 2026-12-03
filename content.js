@@ -382,8 +382,13 @@ function startStreaming() {
 
 // ---------- Header extras: the scrolled state and a Watchlist link ----------
 
+// With a gap between the two thresholds, a scroll that settles near the top never flips the
+// class back and forth (the bar's look changes, its height never does: theme.css).
 function onScroll() {
-  root.classList.toggle("lbx-scrolled", window.scrollY > 8);
+  const y = window.scrollY;
+  const on = root.classList.contains("lbx-scrolled");
+  if (!on && y > 24) root.classList.add("lbx-scrolled");
+  else if (on && y < 4) root.classList.remove("lbx-scrolled");
 }
 
 // Letterboxd's own placeholder is kept in a data attribute and put back when the look is off.
@@ -406,6 +411,12 @@ function addHeaderLinks() {
   const pt = settings.enabled && settings.ptBR;
   setPlaceholder(document.getElementById("search-q"), pt ? "Buscar" : "Search");
   setPlaceholder(document.getElementById("frm-film-search"), pt ? "Buscar um filme…" : "Find a film…");
+  // The Activity icon's tooltip (Letterboxd's twipsy reads data-original-title when it opens).
+  const activity = document.querySelector("#header li.main-nav-activity > a");
+  if (activity) {
+    if (!("lbxTitle" in activity.dataset)) activity.dataset.lbxTitle = activity.getAttribute("data-original-title") || "Activity";
+    activity.setAttribute("data-original-title", settings.enabled ? (pt ? "Atividade" : "Activity") : activity.dataset.lbxTitle);
+  }
   const existing = bar.querySelector(":scope > .lbx-navlink");
   if (!settings.enabled) {
     existing?.remove();
@@ -433,6 +444,7 @@ const PT = {
   Home: "Início", Profile: "Perfil", Diary: "Diário", Reviews: "Críticas", Likes: "Curtidas",
   Network: "Rede", "Video Store rentals": "Aluguéis da Video Store", Settings: "Configurações",
   Subscriptions: "Assinaturas", "Sign Out": "Sair", Following: "Seguindo", Followers: "Seguidores",
+  "Start a new list…": "Criar nova lista…", "Start a new list...": "Criar nova lista…",
   // Home
   "New from friends": "Novidades dos amigos", "All activity": "Toda a atividade",
   "Popular on Letterboxd": "Populares no Letterboxd", More: "Mais", "Latest News": "Últimas notícias",
@@ -740,7 +752,8 @@ function translateFrom(text, parent) {
 const TITLE_LINK = /^(\/[^/]+)?\/(film|list)\/[^/]+(\/\d+)?\/?$/;
 function inTitleLink(el) {
   const a = el.closest("a[href]");
-  return Boolean(a && a.hostname === location.hostname && TITLE_LINK.test(a.pathname));
+  // /list/new/ is the "Start a new list…" action, not a list's title.
+  return Boolean(a && a.hostname === location.hostname && TITLE_LINK.test(a.pathname) && a.pathname !== "/list/new/");
 }
 
 function translateNode(node) {
@@ -802,11 +815,60 @@ function startLanguage() {
   applyLanguage();
 }
 
+// ---------- Letterboxd's tooltip under the page zoom ----------
+// The twipsy script adds its target's unzoomed width to a zoomed position, so the tip landed
+// off-centre (14px on a poster at 1.2). theme.css makes the tip's pixels screen pixels; here
+// it is moved by what is left, measured against the element under the mouse.
+let tipTarget = null;
+let tipHit = null;
+function onTipHover(e) {
+  tipHit = e.target instanceof Element ? e.target : null;
+  tipTarget = tipHit ? tipHit.closest("[data-original-title], [title]") : null;
+}
+
+function centreTip(tip) {
+  if (!settings.enabled || !tipTarget || !tipTarget.isConnected) return;
+  const left = parseFloat(tip.style.left);
+  const top = parseFloat(tip.style.top);
+  const b = tip.getBoundingClientRect();
+  if (Number.isNaN(left) || Number.isNaN(top) || !b.width) return;
+  let t = tipTarget.getBoundingClientRect();
+  // An icon link can be a 0px-high box around its icon (the profile's search): aim at the icon.
+  if ((!t.width || !t.height) && tipHit?.isConnected) t = tipHit.getBoundingClientRect();
+  const gap = 2;
+  // Above a target at the top of the window (the header's icons) it would open off screen.
+  if (tip.classList.contains("above") && t.top - gap - b.height < 0) tip.classList.replace("above", "below");
+  let dx = 0;
+  let dy = 0;
+  if (tip.classList.contains("above") || tip.classList.contains("below")) {
+    dx = t.left + t.width / 2 - (b.left + b.width / 2);
+    dy = tip.classList.contains("above") ? t.top - gap - b.bottom : t.bottom + gap - b.top;
+  } else if (tip.classList.contains("left") || tip.classList.contains("right")) {
+    dy = t.top + t.height / 2 - (b.top + b.height / 2);
+    dx = tip.classList.contains("left") ? t.left - gap - b.right : t.right + gap - b.left;
+  }
+  if (Math.abs(dx) > 0.5) tip.style.left = left + dx + "px";
+  if (Math.abs(dy) > 0.5) tip.style.top = top + dy + "px";
+}
+
+function startTipFix() {
+  document.addEventListener("mouseover", onTipHover, true);
+  // The script puts the tip on body and sets its position in the same task: this callback runs
+  // right after, before the paint.
+  new MutationObserver((records) => {
+    for (const r of records) for (const n of r.addedNodes) {
+      if (n.nodeType === Node.ELEMENT_NODE && n.classList.contains("twipsy")) centreTip(n);
+    }
+  }).observe(document.body, { childList: true });
+}
+
 function startUiExtras() {
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
   addHeaderLinks();
   startLanguage();
+  // After the language observer, so a tip whose text gets translated is centred on its new width.
+  startTipFix();
 }
 
 // Last, so every declaration above exists when a page that is already parsed calls onReady.
