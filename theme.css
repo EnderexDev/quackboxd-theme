@@ -1,0 +1,1614 @@
+/* Quackboxd: the Quackify look over Letterboxd.
+   Every rule sits under html:not(.lbx-off), so the popup's switch turns it all off with one class.
+   Letterboxd's own components read --theme-* variables: most of the recolour is done by
+   overriding those, and the rest only restyles (radius, glass, spacing). Nodes inside
+   .react-component are never moved; only their look changes. */
+
+html:not(.lbx-off) {
+  --lbx-bg: #0a0a0c;
+  --lbx-glass: rgba(20, 20, 26, 0.62);
+  --lbx-glass-strong: rgba(22, 22, 28, 0.9);
+  --lbx-s2: rgba(255, 255, 255, 0.07);
+  --lbx-s3: rgba(255, 255, 255, 0.13);
+  --lbx-line: rgba(255, 255, 255, 0.08);
+  --lbx-text: #f6f4ee;
+  --lbx-soft: #cfccc4;
+  --lbx-muted: #9a978f;
+  --lbx-faint: #6d6a63;
+  --lbx-accent: #ffd84d;
+  --lbx-accent-2: #ffb800;
+  --lbx-on-accent: #1a1400;
+  --lbx-green: #29d39a;
+  --lbx-r-sm: 8px;
+  --lbx-r-md: 14px;
+  --lbx-r-lg: 22px;
+  --lbx-blur: blur(24px) saturate(140%);
+  --lbx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --lbx-font: "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, sans-serif;
+  --lbx-font-display: "Segoe UI Variable Display", "Segoe UI", Inter, system-ui, sans-serif;
+}
+
+/* Letterboxd's theme, recoloured. Letterboxd sets these variables again on every element with a
+   data-theme attribute (the poster overlays, menus, panels, dialogs), so they are set there too:
+   otherwise the green comes back inside those. */
+html:not(.lbx-off),
+html:not(.lbx-off) [data-theme] {
+  --theme-background-color: var(--lbx-bg);
+  --theme-background-color-rgb: 10, 10, 12;
+  --theme-background-hover-color: #141418;
+  --theme-surface-color: #1a1a20;
+  --theme-surface-hover-color: #24242c;
+  --theme-heading-content-color: var(--lbx-text);
+  --theme-heading-hover-content-color: var(--lbx-accent);
+  --theme-heading-active-content-color: var(--lbx-accent-2);
+  --theme-body-link-content-color: var(--lbx-text);
+  --theme-body-link-hover-content-color: var(--lbx-accent);
+  --theme-body-link-active-content-color: var(--lbx-accent-2);
+  --theme-interactable-content-color: var(--lbx-text);
+  --theme-interactable-hover-content-color: #fff;
+  --theme-interactable-active-content-color: var(--lbx-soft);
+  --theme-body-high-contrast-content-color: var(--lbx-soft);
+  --theme-body-high-contrast-hover-content-color: var(--lbx-text);
+  --theme-body-content-color: var(--lbx-soft);
+  --theme-body-low-contrast-content-color: var(--lbx-muted);
+  --theme-metadata-high-contrast-content-color: var(--lbx-muted);
+  --theme-metadata-high-contrast-hover-content-color: var(--lbx-text);
+  --theme-metadata-content-color: var(--lbx-muted);
+  --theme-metadata-hover-content-color: var(--lbx-text);
+  --theme-metadata-low-contrast-content-color: var(--lbx-faint);
+  --theme-metadata-low-contrast-hover-content-color: var(--lbx-muted);
+  --theme-fill-color: #2c2c34;
+  --theme-fill-hover-color: #44444e;
+  --theme-separator-color: var(--lbx-line);
+  --theme-separator-secondary-color: var(--lbx-line);
+  --theme-focus-color: rgba(255, 216, 77, 0.8);
+  --theme-control-well-surface-color: #1e1e25;
+  --theme-control-well-hover-surface-color: #26262e;
+  --theme-button-default-content-color: var(--lbx-text);
+  --theme-button-default-surface-color: rgba(255, 255, 255, 0.1);
+  --theme-button-default-hover-surface-color: rgba(255, 255, 255, 0.16);
+  --theme-button-default-active-surface-color: rgba(255, 255, 255, 0.08);
+  --theme-button-primary-content-color: var(--lbx-on-accent);
+  --theme-button-primary-hover-content-color: var(--lbx-on-accent);
+  --theme-button-primary-active-content-color: var(--lbx-on-accent);
+  --theme-button-primary-surface-color: var(--lbx-accent);
+  --theme-button-primary-hover-surface-color: #ffe27a;
+  --theme-button-primary-active-surface-color: var(--lbx-accent-2);
+  --theme-button-primary-content-shadow-color-alpha: 0;
+  --theme-rating-surface-color: #2c2c34;
+  --theme-rating-value-color: var(--lbx-accent);
+  --theme-rating-active-value-color: var(--lbx-accent-2);
+  --theme-rating-icon-color: var(--lbx-accent);
+  /* Every Letterboxd green (watched, friends' stars, the Log button's menu half) becomes the
+     accent: one colour instead of two. */
+  --theme-brand-green-ui-color: var(--lbx-accent);
+  --theme-brand-green-content-color: var(--lbx-accent);
+  --theme-brand-green-surface-color: var(--lbx-accent);
+  --theme-brand-green-hover-surface-color: #ffe27a;
+  --theme-brand-green-active-surface-color: var(--lbx-accent-2);
+  --theme-watched-icon-color: var(--lbx-accent);
+  --theme-button-progress-background-surface-color: var(--lbx-accent-2);
+  --theme-selected-icon-color: var(--lbx-accent);
+  --theme-sec-surface-color: var(--lbx-soft);
+}
+
+html:not(.lbx-off) {
+  /* The page zoom on big screens, set by content.js (1 when the option is off). */
+  zoom: var(--lbx-zoom, 1);
+  background: var(--lbx-bg);
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+
+  & body {
+    background: var(--lbx-bg);
+    color: var(--lbx-soft);
+    font-family: var(--lbx-font);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Letterboxd paints a blue-grey texture at the top of every page. */
+  & #content.site-body {
+    background: transparent;
+  }
+
+  & .ui-block-header,
+  & .filtered-message {
+    background: var(--lbx-s2);
+    border: 1px solid var(--lbx-line);
+    border-radius: var(--lbx-r-md);
+    color: var(--lbx-muted);
+  }
+
+  /* Sort menus (Decade, Genre, Sort by...) as quiet pills. */
+  & .smenu label,
+  & .smenu-label {
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: var(--lbx-font);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  & .smenu-wrapper .smenu > label {
+    border-radius: 999px;
+    padding: 4px 10px;
+    color: var(--lbx-soft);
+  }
+
+  & .smenu-wrapper .smenu > label:hover {
+    background: var(--lbx-s2);
+    color: #fff;
+  }
+
+  & ::selection {
+    background: rgba(255, 216, 77, 0.35);
+    color: #fff;
+  }
+
+  /* ---------- Type ---------- */
+
+  & .headline-1,
+  & .headline-2,
+  & .title-hero,
+  & .title-1,
+  & .title-2,
+  & .title-3,
+  & .person-display-name,
+  & .film-title-wrapper,
+  & h1, & h2, & h3 {
+    font-family: var(--lbx-font-display);
+    letter-spacing: -0.01em;
+  }
+
+  & .primaryname,
+  & .headline-1 .name,
+  & .film-title-wrapper a,
+  & .headline-2 {
+    font-family: var(--lbx-font-display) !important;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  /* The star sprites come in green and grey variants that no filter turns into the same yellow.
+     Every sprite rating already holds its stars as text (★★★½), so the image is dropped and
+     the text shown in the accent. */
+  & .rating[class*="rated-"] {
+    background-image: none !important;
+    text-indent: 0 !important;
+    width: auto !important;
+    overflow: visible !important;
+    color: var(--lbx-accent) !important;
+    filter: none !important;
+    font-family: var(--lbx-font);
+    letter-spacing: 0.5px;
+  }
+
+  & .headline-1 {
+    font-size: 44px;
+    line-height: 1.1;
+    font-weight: 700;
+    color: var(--lbx-text);
+  }
+
+  & .title-hero {
+    font-weight: 700;
+    color: var(--lbx-text);
+  }
+
+  & .section-heading,
+  & .section-heading a {
+    font-family: var(--lbx-font-display);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--lbx-text);
+  }
+
+  & .section-heading {
+    border-bottom-color: var(--lbx-line);
+  }
+
+  & .all-link,
+  & .section-accessories .accessory {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--lbx-muted);
+  }
+
+  & .all-link:hover {
+    color: var(--lbx-accent);
+  }
+
+  /* The serif prose (synopsis, reviews) becomes the UI font: easier on a screen. */
+  & .body-text,
+  & .body-text p,
+  & .-prose,
+  & .tagline {
+    font-family: var(--lbx-font);
+  }
+
+  & .body-text.-hero,
+  & .body-text.-hero p {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--lbx-soft);
+  }
+
+  & .tagline {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--lbx-accent);
+  }
+
+  & a:hover {
+    text-decoration: none;
+  }
+
+  /* ---------- Header: one slim glass bar, logo left, pages centred, search and you right ----------
+     Letterboxd floats the logo and positions the nav, the Log button and the search form on their
+     own. Here the bar is a flex row: the nav's React wrappers become display: contents, so every
+     nav item is a flex item of the bar and is placed with order (no node moves). */
+
+  & #header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: transparent;
+    height: auto;
+  }
+
+  & #header .site-header-bg {
+    background: rgba(10, 10, 12, 0.5);
+    -webkit-backdrop-filter: var(--lbx-blur);
+    backdrop-filter: var(--lbx-blur);
+    border-bottom: 1px solid transparent;
+    opacity: 1;
+    height: 100%;
+    transition: background 250ms var(--lbx-ease), border-color 250ms var(--lbx-ease);
+  }
+
+  /* After a little scroll (content.js adds lbx-scrolled) the bar gets denser and a hairline. */
+  &.lbx-scrolled #header .site-header-bg {
+    background: rgba(10, 10, 12, 0.82);
+    border-bottom-color: var(--lbx-line);
+  }
+
+  & #header > section {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: auto;
+    max-width: none;
+    height: 60px;
+    margin: 0;
+    padding: 0 28px;
+    position: relative;
+    transition: height 250ms var(--lbx-ease);
+  }
+
+  &.lbx-scrolled #header > section {
+    height: 52px;
+  }
+
+  & #header > section > *,
+  & #header .main-nav,
+  & #header .main-nav .navitems,
+  & #header .main-nav .navitem {
+    float: none;
+    position: static;
+    margin: 0;
+  }
+
+  & #header [data-component-class="NavComponent"],
+  & #header [data-component-class="NavComponent"] > div,
+  & #header .main-nav,
+  & #header .main-nav .navitems {
+    display: contents;
+  }
+
+  /* Left: the logo, a touch smaller. Its flex-basis matches the right side's fixed part (search
+     excluded), so the pages in the middle sit in the true centre of the bar. */
+  & #header .site-logo {
+    order: 0;
+    flex: 1 1 150px;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    height: auto;
+  }
+
+  & #header .site-logo > .logo {
+    margin: 0;
+    transform: scale(0.82);
+    transform-origin: left center;
+    transition: opacity 150ms var(--lbx-ease);
+  }
+
+  & #header .site-logo > .logo:hover {
+    opacity: 0.85;
+  }
+
+  /* Middle: the pages. */
+  & #header .main-nav .navitem {
+    order: 2;
+  }
+
+  & #header .main-nav .navlink,
+  & #header .main-nav .navlink .label,
+  & #header .lbx-navlink {
+    font-family: var(--lbx-font);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--lbx-soft);
+    background: none;
+  }
+
+  & #header,
+  & #header * {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+  }
+
+  & #header .main-nav .navitem > .navlink,
+  & #header .lbx-navlink {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    transition: background 180ms var(--lbx-ease), color 180ms var(--lbx-ease);
+  }
+
+  & #header .main-nav .navitem > .navlink:hover,
+  & #header .lbx-navlink:hover {
+    background: var(--lbx-s2);
+  }
+
+  & #header .main-nav .navitem > .navlink:hover .label,
+  & #header .lbx-navlink:hover {
+    color: #fff;
+  }
+
+  /* The page you are on: accent text and a small dot under it. */
+  & #header .main-nav .navitem.selected > .navlink .label,
+  & #header .lbx-navlink.-current {
+    color: var(--lbx-accent);
+  }
+
+  & #header .main-nav .navitem > .navlink::after,
+  & #header .lbx-navlink::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 3px;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    border-radius: 50%;
+    background: var(--lbx-accent);
+    opacity: 0;
+    transform: scale(0);
+    transition: opacity 200ms var(--lbx-ease), transform 200ms var(--lbx-ease);
+  }
+
+  & #header .main-nav .navitem.selected > .navlink::after,
+  & #header .lbx-navlink.-current::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  & #header .lbx-navlink {
+    order: 2;
+    text-decoration: none;
+  }
+
+  /* Right: search, activity, Log, you. */
+  & #header .main-nav .navitem.-search {
+    display: none;
+  }
+
+  & #header .search-form {
+    order: 4;
+    flex: 1 1 0;
+    display: flex;
+    justify-content: flex-end;
+    min-width: 0;
+    width: auto;
+    visibility: visible;
+    pointer-events: auto;
+    opacity: 1;
+    top: auto;
+    right: auto;
+  }
+
+  & #header .search-form fieldset {
+    position: relative;
+    margin: 0;
+    padding: 0;
+  }
+
+  & #header .search-form fieldset::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin-top: -7px;
+    background: var(--lbx-muted);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center / contain no-repeat;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  & #header .search-form .action {
+    display: none;
+  }
+
+  & #header #search-q {
+    width: 170px;
+    height: 34px;
+    padding: 0 14px 0 34px;
+    border-radius: 999px;
+    background: var(--lbx-s2);
+    border: 1px solid var(--lbx-line);
+    color: var(--lbx-text);
+    font: 13px var(--lbx-font);
+    box-shadow: none;
+    transition: width 300ms var(--lbx-ease), background 200ms var(--lbx-ease), border-color 200ms var(--lbx-ease);
+  }
+
+  & #header #search-q::placeholder {
+    color: var(--lbx-muted);
+  }
+
+  & #header #search-q:focus {
+    width: 260px;
+    background: var(--lbx-s3);
+    border-color: rgba(255, 216, 77, 0.5);
+    outline: none;
+  }
+
+  & #header .main-nav .navitem.main-nav-activity {
+    order: 5;
+  }
+
+  & #header .main-nav .navitem.main-nav-activity > .navlink {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  & #header [data-component-class="AddMenu"] {
+    order: 6;
+    display: flex;
+    align-items: center;
+    margin-left: 4px;
+  }
+
+  & #header .main-nav .navitem.nav-account {
+    order: 7;
+    position: relative;
+    margin-left: 6px;
+  }
+
+  /* Signed out: Sign in and Create account stay pages-style links on the right. */
+  & #header .main-nav .navitem.sign-in-menu,
+  & #header .main-nav .navitem.create-account-menu {
+    order: 5;
+  }
+
+  /* You: the avatar alone (your name is the menu's first line). */
+  & #header .nav-account > a.toggle-menu {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px 3px 3px;
+    border-radius: 999px;
+    font-size: 0;
+    color: var(--lbx-soft);
+    transition: background 180ms var(--lbx-ease);
+  }
+
+  & #header .nav-account > a.toggle-menu:hover {
+    background: var(--lbx-s2);
+  }
+
+  & #header .nav-account > a.toggle-menu .avatar,
+  & #header .nav-account > a.toggle-menu .icon {
+    position: static;
+    inset: auto;
+    margin: 0;
+  }
+
+  & #header .nav-account > a.toggle-menu .icon {
+    order: 1;
+    width: 10px;
+    height: 10px;
+    opacity: 0.7;
+  }
+
+  & #header .nav-account > a.toggle-menu .avatar,
+  & #header .nav-account > a.toggle-menu .avatar img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+  }
+
+  & #header .nav-account > a.toggle-menu .avatar {
+    box-shadow: 0 0 0 2px var(--lbx-line);
+    transition: box-shadow 180ms var(--lbx-ease);
+  }
+
+  & #header .nav-account > a.toggle-menu:hover .avatar {
+    box-shadow: 0 0 0 2px var(--lbx-accent);
+  }
+
+  /* The account menu: dark glass under the avatar, right-aligned, sliding in. */
+  & #header .main-nav > .navitems > .nav-account .subnav,
+  & #header .nav-account .subnav {
+    top: calc(100% + 10px);
+    right: 0;
+    left: auto;
+    min-width: 210px;
+    padding: 6px;
+    overflow: visible;
+    background: var(--lbx-glass-strong);
+    -webkit-backdrop-filter: var(--lbx-blur);
+    backdrop-filter: var(--lbx-blur);
+    border: 1px solid var(--lbx-line);
+    border-radius: var(--lbx-r-md);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    animation: lbx-drop 180ms var(--lbx-ease);
+  }
+
+  & #header .nav-account .subnav li {
+    float: none;
+    width: auto;
+    border: 0;
+    background: none;
+  }
+
+  & #header .nav-account .subnav li:first-child a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--lbx-text);
+    background: none;
+    border: 0;
+    box-shadow: none;
+    pointer-events: none;
+  }
+
+  & #header .nav-account .subnav li:first-child .icon {
+    display: none;
+  }
+
+  & #header .nav-account .subnav li:first-child .avatar {
+    position: static;
+    inset: auto;
+    margin: 0;
+  }
+
+  /* An invisible bridge over the gap, so moving the mouse down to the menu never closes it. */
+  & #header .nav-account .subnav::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 14px;
+  }
+
+  & #header .nav-account .subnav li.divider {
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid var(--lbx-line);
+  }
+
+  & #header .nav-account .subnav a {
+    display: block;
+    padding: 7px 10px;
+    border-radius: var(--lbx-r-sm);
+    color: var(--lbx-soft);
+    font: 500 13px var(--lbx-font);
+    text-shadow: none;
+    background: none;
+    transition: background 150ms var(--lbx-ease), color 150ms var(--lbx-ease);
+  }
+
+  & #header .nav-account .subnav li:not(:first-child) a:hover {
+    background: var(--lbx-s2);
+    color: #fff;
+  }
+
+  /* The Log button and its menu arrow: one yellow pill split by a thin line. */
+  & #header [data-component-class="AddMenu"] p {
+    margin: 0;
+  }
+
+  & #header .add-menu-wrapper,
+  & #header #add-menu-button {
+    position: static;
+    inset: auto;
+    margin: 0;
+    float: none;
+  }
+
+  /* Relative, so its "+" (two absolute bars) stays inside it. */
+  & #header #add-new-button {
+    position: relative;
+    inset: auto;
+    margin: 0;
+    float: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: auto;
+    height: 34px;
+    padding: 0 12px 0 30px;
+    border-radius: 999px 0 0 999px;
+    font: 700 13px var(--lbx-font);
+    line-height: 34px;
+  }
+
+  & #header .add-menu-wrapper {
+    position: relative;
+  }
+
+  & #header #add-menu-button {
+    width: 30px;
+    height: 34px;
+    padding: 0;
+    border-radius: 0 999px 999px 0;
+    background: var(--lbx-accent);
+    border-left: 1px solid rgba(26, 20, 0, 0.18);
+  }
+
+  & #header #add-menu-button .toggle {
+    background-color: transparent;
+    border: 0;
+    filter: brightness(0);
+    opacity: 0.7;
+  }
+
+  & #header #add-new-button:hover,
+  & #header #add-menu-button:hover,
+  & #header #add-menu-button.add-menu-button-active {
+    background: #ffe27a;
+  }
+
+  /* Pop-up menus (the account menu, sort menus, the release menu). */
+  & .subnav,
+  & .smenu-menu,
+  & .popmenu,
+  & .dropdown-menu {
+    background: var(--lbx-glass-strong);
+    -webkit-backdrop-filter: var(--lbx-blur);
+    backdrop-filter: var(--lbx-blur);
+    border: 1px solid var(--lbx-line);
+    border-radius: var(--lbx-r-md);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+  }
+
+  & .smenu-menu a,
+  & .subnav a {
+    border-radius: var(--lbx-r-sm);
+  }
+
+  /* ---------- Posters ---------- */
+
+  & .film-poster,
+  & .film-poster img,
+  & .film-poster .frame,
+  & .poster-list-overlapped .film-poster,
+  & .poster .overlay {
+    border-radius: 10px;
+  }
+
+  & .film-poster {
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    transition: transform 300ms var(--lbx-ease), box-shadow 300ms var(--lbx-ease);
+  }
+
+  /* The green hover ring of Letterboxd becomes yellow. */
+  & .film-poster .frame:hover,
+  & .film-poster:hover .frame,
+  & a.frame:hover,
+  & .poster .frame:focus {
+    box-shadow: inset 0 0 0 2px var(--lbx-accent) !important;
+    border-radius: 10px;
+  }
+
+  & .poster-list:not(.-single) .film-poster:hover,
+  & .grid .film-poster:hover,
+  & .poster-grid .film-poster:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+  }
+
+  /* ---------- Buttons ---------- */
+
+  & .button,
+  & .button-action,
+  & .button-secondary,
+  & .micro-button,
+  & .load-more-button,
+  & .paginate-pages a,
+  & .paginate-nextprev a {
+    border-radius: 999px;
+    background-image: none;
+    box-shadow: none;
+    text-shadow: none;
+    font-family: var(--lbx-font);
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 600;
+  }
+
+  & .button.-action,
+  & .button-action,
+  & .create-account-link.button-secondary {
+    background: var(--lbx-accent);
+    color: var(--lbx-on-accent);
+  }
+
+  & .button.-action:hover,
+  & .button-action:hover {
+    background: #ffe27a;
+    color: var(--lbx-on-accent);
+  }
+
+  & .micro-button {
+    background: var(--lbx-s2);
+    color: var(--lbx-soft);
+    border: 1px solid var(--lbx-line);
+    padding: 3px 10px;
+  }
+
+  & .micro-button:hover {
+    background: var(--lbx-s3);
+    color: #fff;
+  }
+
+  & .paginate-pages a,
+  & .paginate-pages span,
+  & .paginate-nextprev a,
+  & .paginate-nextprev span {
+    border-radius: 999px;
+    background: var(--lbx-s2);
+    color: var(--lbx-soft);
+  }
+
+  & .paginate-pages .paginate-current span {
+    background: var(--lbx-accent);
+    color: var(--lbx-on-accent);
+  }
+
+  /* Pills: cast, crew, genres, any text slug. */
+  & .text-slug {
+    border-radius: 999px;
+    background: var(--lbx-s2);
+    color: var(--lbx-soft);
+    border: 1px solid var(--lbx-line);
+    padding: 4px 11px;
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: none;
+    transition: background 150ms var(--lbx-ease), color 150ms var(--lbx-ease);
+  }
+
+  & .text-slug:hover {
+    background: var(--lbx-accent);
+    color: var(--lbx-on-accent);
+    border-color: transparent;
+  }
+
+  /* Tabs (Cast / Crew / Details...): a segmented control. */
+  & .content-tab-filters .tablist {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--lbx-s2);
+    border: 1px solid var(--lbx-line);
+  }
+
+  & .content-tab-filters {
+    border-bottom: none;
+  }
+
+  & .content-tab-filters .trigger {
+    border-radius: 999px;
+    padding: 6px 14px;
+    margin: 0;
+  }
+
+  & .content-tab-filters .trigger .label {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--lbx-muted);
+  }
+
+  & .content-tab-filters .trigger[aria-selected="true"] {
+    background: var(--lbx-s3);
+  }
+
+  & .content-tab-filters .trigger[aria-selected="true"] .label,
+  & .content-tab-filters .trigger:hover .label {
+    color: var(--lbx-text);
+  }
+
+  & .content-tab-filters .transitionalselectedindicator {
+    display: none;
+  }
+
+  /* ---------- Film page ---------- */
+
+  /* The backdrop fades out by its own transparency (a mask), so it melts into the aura behind it
+     instead of ending on a dark box. Letterboxd's colour mask is not needed then. */
+  & .backdrop-container .backdropmask {
+    display: none;
+  }
+
+  & .backdropimage {
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%),
+      linear-gradient(180deg, #000 0%, #000 35%, transparent 88%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%),
+      linear-gradient(180deg, #000 0%, #000 35%, transparent 88%);
+    mask-composite: intersect;
+  }
+
+  & .production-masthead .productioninfo,
+  & .production-masthead .productioninfo a,
+  & .production-masthead .credits {
+    font-family: var(--lbx-font);
+    color: var(--lbx-muted);
+    font-size: 15px;
+  }
+
+  & .production-masthead .releasedate a {
+    text-decoration: none;
+    background: var(--lbx-s2);
+    border: 1px solid var(--lbx-line);
+    border-radius: 999px;
+    padding: 2px 10px;
+    color: var(--lbx-text);
+    font-weight: 600;
+  }
+
+  & .production-masthead .contributor {
+    text-decoration: none;
+    color: var(--lbx-text);
+    font-weight: 600;
+  }
+
+  & .production-masthead .contributor:hover {
+    color: var(--lbx-accent);
+  }
+
+  & #js-poster-col .film-poster {
+    border-radius: var(--lbx-r-md);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--lbx-line);
+  }
+
+  & #js-poster-col .film-poster img,
+  & #js-poster-col .film-poster .frame {
+    border-radius: var(--lbx-r-md);
+  }
+
+  /* Watches, lists, likes, top 500: small pills under the poster. */
+  & .production-statistic-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  & .production-statistic {
+    margin: 0;
+  }
+
+  & .production-statistic a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: var(--lbx-s2);
+    border: 1px solid var(--lbx-line);
+    color: var(--lbx-soft);
+  }
+
+  & .production-statistic .label {
+    font-family: var(--lbx-font);
+    font-weight: 600;
+    font-size: 12px;
+  }
+
+  /* Glass cards: where to watch, the actions panel, the ratings, the news. */
+  & .watch-panel,
+  & #userpanel > ul,
+  & .actions-panel > ul {
+    background: var(--lbx-glass);
+    -webkit-backdrop-filter: var(--lbx-blur);
+    backdrop-filter: var(--lbx-blur);
+    border: 1px solid var(--lbx-line);
+    border-radius: var(--lbx-r-md);
+    overflow: hidden;
+    box-shadow: none;
+  }
+
+  & .watch-panel .header,
+  & .watch-panel .services .service,
+  & .watch-panel .other {
+    background: transparent;
+    border-color: var(--lbx-line);
+  }
+
+  & .watch-panel .title {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--lbx-text);
+  }
+
+  & .watch-panel .service .link,
+  & .watch-panel .trailer-link a {
+    border-radius: 999px;
+  }
+
+  & #userpanel li,
+  & .actions-panel li {
+    background: transparent;
+    border-color: var(--lbx-line);
+    font-family: var(--lbx-font);
+  }
+
+  & #userpanel li a,
+  & .actions-panel li a,
+  & #userpanel li .action,
+  & .actions-panel li button {
+    color: var(--lbx-soft);
+    font-family: var(--lbx-font);
+  }
+
+  & #userpanel li:hover,
+  & .actions-panel li:hover {
+    background: var(--lbx-s2);
+  }
+
+  & #userpanel {
+    background: transparent;
+    border-radius: var(--lbx-r-md);
+  }
+
+  /* Ratings histogram in yellow. */
+  & .rating-histogram .bar .fill {
+    background: rgba(255, 216, 77, 0.4) !important;
+    border-radius: 3px 3px 0 0;
+  }
+
+  & .rating-histogram .barcolumn:hover .fill {
+    background: var(--lbx-accent) !important;
+  }
+
+  & .rating-histogram .averagerating {
+    font-family: var(--lbx-font-display);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--lbx-accent);
+  }
+
+  /* Reviews: each one a card. */
+  & .viewing-list .listitem,
+  & .film-detail {
+    background: var(--lbx-s2);
+    border: 1px solid var(--lbx-line);
+    border-radius: var(--lbx-r-md);
+    padding: 16px 18px;
+    margin-bottom: 10px;
+  }
+
+  & .viewing-list .listitem + .listitem {
+    border-top: 1px solid var(--lbx-line);
+  }
+
+  & .avatar img,
+  & .avatar {
+    border-radius: 999px;
+  }
+
+  & .attribution-detail .displayname,
+  & .attribution-detail .context {
+    color: var(--lbx-text);
+    font-weight: 600;
+  }
+
+  & .js-review .body-text p,
+  & .review .body-text p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ---------- Lists, grids, tables ---------- */
+
+  & .list .poster-list-overlapped .film-poster {
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.5);
+  }
+
+  & .card-summary .inner {
+    background: var(--lbx-s2);
+    border: 1px solid var(--lbx-line);
+    border-radius: var(--lbx-r-md);
+    overflow: hidden;
+  }
+
+  & .card-summary .kicker,
+  & .card-summary .kicker a {
+    color: var(--lbx-accent);
+  }
+
+  & .content-teaser,
+  & .promopanel,
+  & .featured-member {
+    background: var(--lbx-s2);
+    border: 1px solid var(--lbx-line);
+    border-radius: var(--lbx-r-md);
+  }
+
+  & .content-teaser .teaser-media,
+  & .content-teaser .teaser-media img {
+    border-radius: var(--lbx-r-md) var(--lbx-r-md) 0 0;
+  }
+
+  & .promopanel {
+    background-color: var(--lbx-s2);
+    color: var(--lbx-soft);
+  }
+
+  & .promopanel:hover {
+    background-color: var(--lbx-s3);
+    color: #fff;
+  }
+
+  /* The diary and member tables: rows as soft bands, no grid lines. */
+  & .table-base {
+    border-collapse: separate;
+    border-spacing: 0 4px;
+  }
+
+  & .table-base thead th {
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: var(--lbx-font);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--lbx-muted);
+    border: none;
+  }
+
+  & .table-base tbody td {
+    background: var(--lbx-s2);
+    border: none;
+  }
+
+  & .table-base tbody tr:hover td {
+    background: var(--lbx-s3);
+  }
+
+  & .table-base tbody td:first-child {
+    border-radius: var(--lbx-r-sm) 0 0 var(--lbx-r-sm);
+  }
+
+  & .table-base tbody td:last-child {
+    border-radius: 0 var(--lbx-r-sm) var(--lbx-r-sm) 0;
+  }
+
+  /* ---------- Profile ---------- */
+
+  & .profile-header .profile-summary {
+    background: var(--lbx-glass);
+    -webkit-backdrop-filter: var(--lbx-blur);
+    backdrop-filter: var(--lbx-blur);
+    border: 1px solid var(--lbx-line);
+    border-radius: var(--lbx-r-lg);
+    padding: 20px 24px;
+  }
+
+  & .profile-stats .statistic .value {
+    font-family: var(--lbx-font-display);
+    color: var(--lbx-text);
+    font-weight: 700;
+  }
+
+  & .profile-stats .statistic .definition {
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--lbx-muted);
+  }
+
+  & .profile-navigation {
+    border: 1px solid var(--lbx-line);
+    border-radius: 999px;
+    background: var(--lbx-s2);
+    padding: 0 8px;
+  }
+
+  & .profile-navigation .navlink {
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: var(--lbx-font);
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--lbx-muted);
+  }
+
+  & .profile-navigation .navitem.-active .navlink,
+  & .profile-navigation .navlink:hover {
+    color: var(--lbx-accent);
+  }
+
+  & .profile-navigation .navlink::before {
+    background: var(--lbx-accent) !important;
+    border-radius: 2px;
+  }
+
+  /* Diary: the month "calendar" turns neutral, the film names lose the serif. */
+  & .monthdate svg {
+    filter: saturate(0);
+  }
+
+  /* A filter paints the svg above in-flow text, so the month and year links are lifted over it. */
+  & .monthdate a {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- Forms and modals (colour and radius only: their hit areas stay as they are) ---------- */
+
+  & .field,
+  & input[type="text"].field,
+  & textarea.field,
+  & select {
+    border-radius: var(--lbx-r-sm);
+    background: var(--lbx-s2);
+    border-color: var(--lbx-line);
+    color: var(--lbx-text);
+    box-shadow: none;
+  }
+
+  & .modal-content,
+  & #cboxContent,
+  & dialog.dialog-modal .dialog-content {
+    background: var(--lbx-glass-strong);
+    -webkit-backdrop-filter: var(--lbx-blur);
+    backdrop-filter: var(--lbx-blur);
+    border: 1px solid var(--lbx-line);
+    border-radius: var(--lbx-r-lg);
+    --modal-bg: var(--lbx-glass-strong);
+    --modal-border-radius: var(--lbx-r-lg);
+    --modal-border-color: var(--lbx-line);
+  }
+
+  & .tooltip-inner,
+  & .twipsy-inner {
+    background: var(--lbx-glass-strong);
+    border-radius: var(--lbx-r-sm);
+    font-family: var(--lbx-font);
+  }
+
+  /* ---------- Greens and blues Letterboxd writes as fixed colours (not variables) ---------- */
+
+  /* The Log button's arrow half: a green film over the button made it lime. */
+  & .button.button-add-menu .toggle {
+    background-color: rgba(0, 0, 0, 0.14);
+    border-left: 1px solid rgba(0, 0, 0, 0.12);
+  }
+
+  & #add-menu-button.add-menu-button-active {
+    background-color: var(--lbx-accent-2);
+  }
+
+  & #add-menu {
+    background: var(--lbx-glass-strong);
+    -webkit-backdrop-filter: var(--lbx-blur);
+    backdrop-filter: var(--lbx-blur);
+    border: 1px solid var(--lbx-line);
+    border-radius: var(--lbx-r-md);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+  }
+
+  & #add-menu li a,
+  & #add-menu li button {
+    color: var(--lbx-soft);
+    text-shadow: none;
+  }
+
+  & #add-menu li a:hover,
+  & #add-menu li button:hover {
+    background: var(--lbx-s3);
+    color: #fff;
+  }
+
+  & .poster[data-watched="true"] {
+    --poster-overlay-border-tint: var(--lbx-accent);
+  }
+
+  & .switch-control .switch:where(:checked, .-checked) ~ .state > .track > .handle,
+  & .switch-control input[role="switch"]:where(:checked, .-checked) ~ .state > .track > .handle,
+  & .ac_results li.ac_over,
+  & .tags-menu .tt-cursor,
+  & .person-block.-highlight {
+    background-color: var(--lbx-accent);
+    color: var(--lbx-on-accent);
+    text-shadow: none;
+  }
+
+  & .ac_results li.ac_over span.directors {
+    color: rgba(26, 20, 0, 0.7);
+    text-shadow: none;
+  }
+
+  /* The empty stars of "Rate" were slate blue. */
+  & [class*="rating-input"] {
+    --theme-rating-surface-color: #3a3a44;
+  }
+
+  /* Blue links ("More...", "All services...") take the accent. */
+  & .watch-panel .other a,
+  & .watch-panel a.more,
+  & .watch-panel .js-expand-services a {
+    color: var(--lbx-accent);
+  }
+
+  /* Remaining all-caps labels ("1 WATCHED", "WATCH NOW", "READ POST"). */
+  & .section-header .aside,
+  & .section-header .aside *,
+  & .section-accessories,
+  & .card-summary a,
+  & .card-summary .kicker {
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* ---------- The "I watched..." (log) window ---------- */
+
+  & .modal-content {
+    --modal-header-border-color: var(--lbx-line);
+    --modal-footer-border-color: var(--lbx-line);
+    --modal-footer-bg: transparent;
+  }
+
+  & .modal-header {
+    border-bottom-color: var(--lbx-line);
+  }
+
+  & .modal-footer {
+    background: transparent;
+    border-top: 1px solid var(--lbx-line);
+  }
+
+  & .welltrigger {
+    background: var(--lbx-s3);
+    border-radius: var(--lbx-r-sm);
+  }
+
+  /* Checkboxes: Letterboxd paints a light blue box inside forms ("fields-reversed"). */
+  & .option-label.-checkbox > .checkbox + .substitute,
+  & .fields-reversed .option-label.-checkbox > .checkbox + .substitute,
+  & .fields-reversed .option-label.-checkbox > .checkbox:focus + .substitute {
+    background-color: var(--lbx-s3);
+    box-shadow: inset 0 0 0 1px var(--lbx-line);
+    border-radius: 6px;
+  }
+
+  & .option-label.-checkbox > .checkbox + .substitute::after,
+  & .fields-reversed .option-label.-checkbox > .checkbox + .substitute::after {
+    border-color: var(--lbx-soft);
+  }
+
+  & .option-label.-checkbox > .checkbox:checked + .substitute,
+  & .fields-reversed .option-label.-checkbox > .checkbox:checked + .substitute {
+    background-color: var(--lbx-accent);
+  }
+
+  & .option-label.-checkbox > .checkbox:checked + .substitute::after,
+  & .fields-reversed .option-label.-checkbox > .checkbox:checked + .substitute::after {
+    border-color: var(--lbx-on-accent);
+  }
+
+  /* The rating stars there are a dark sprite on a dark window; drawn again as SVG, grey when empty
+     and yellow when chosen. The widths stay the ones Letterboxd's script sets. */
+  & .rateit .rateit-range {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24'%3E%3Cpath fill='%2344444e' d='M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z'/%3E%3C/svg%3E") repeat-x 0 0 / 26px 26px;
+  }
+
+  & .rateit .rateit-selected,
+  & .rateit .rateit-hover {
+    top: 0 !important;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffd84d' d='M12 2.5l2.9 6.2 6.6.7-5 4.5 1.4 6.6L12 17.2l-5.9 3.3 1.4-6.6-5-4.5 6.6-.7z'/%3E%3C/svg%3E") repeat-x 0 0 / 26px 26px;
+  }
+
+  /* The Like heart, unticked, was near black. */
+  & .option-label.-like input:not(:checked) + i.substitute {
+    filter: invert(1) brightness(0.55);
+  }
+
+  /* ---------- Footer ---------- */
+
+  & #page-footer {
+    background: transparent;
+    border-top: 1px solid var(--lbx-line);
+  }
+
+  & #page-footer a,
+  & #page-footer .fineprint {
+    color: var(--lbx-faint);
+  }
+
+  /* ---------- The aura: the film's own backdrop, blurred behind the whole page ---------- */
+
+  & .lbx-aura {
+    position: fixed;
+    inset: -10%;
+    z-index: -1;
+    pointer-events: none;
+    background-position: center;
+    background-size: cover;
+    filter: blur(90px) saturate(150%);
+    opacity: 0.2;
+    transition: opacity 600ms var(--lbx-ease);
+  }
+
+  & body:has(.lbx-aura) #content,
+  & body:has(.lbx-aura) {
+    background: transparent;
+  }
+}
+
+/* Ads and the "go Pro" nags, hidden unless the popup turns "Show ads" on. The ad script sets
+   display with id selectors and !important, so the two :not(#...) add id weight to win. */
+html:not(.lbx-off):not(.lbx-ads):not(#lbx-a):not(#lbx-b) {
+  & [id^="pw-"],
+  & .pw-tag,
+  & .pw-div,
+  & .pw-corner-ad-video,
+  & #adBanner,
+  & .banner.js-hide-in-app,
+  & .upgrade-kicker,
+  & .remove-ads,
+  & .watch-panel .other.-message {
+    display: none !important;
+  }
+}
+
+/* ---------- Streaming in Portugal (content.js adds the classes) ---------- */
+
+/* "Where to watch": only Portugal, every PT service shown (no "Show more"), his first. */
+html:not(.lbx-off) #watch.lbx-pt {
+  & section.services {
+    display: flex;
+    flex-direction: column;
+  }
+  & .service.lbx-away,
+  & .service.js-expand-services {
+    display: none !important;
+  }
+  & .service.-overflow:not(.lbx-away) {
+    display: flex !important;
+  }
+  & .service.lbx-mine {
+    order: -1;
+    box-shadow: inset 3px 0 0 var(--lbx-accent);
+  }
+  & .service.lbx-mine .name {
+    color: var(--lbx-accent);
+  }
+  & .lbx-none {
+    display: block;
+    padding: 10px 12px;
+    color: var(--lbx-muted);
+    font-size: 12px;
+  }
+  & .lbx-none[hidden] {
+    display: none;
+  }
+}
+
+/* Poster badges: the logos of his services where the film streams in Portugal. */
+html:not(.lbx-off) .lbx-stream-host {
+  position: relative;
+}
+html:not(.lbx-off) .lbx-stream {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  z-index: 3;
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(10, 10, 12, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+html:not(.lbx-off) .lbx-stream img {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+}
+html:not(.lbx-off) .lbx-jw-credit {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 50;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--lbx-glass-strong);
+  border: 1px solid var(--lbx-line);
+  color: var(--lbx-muted);
+  font: 11px var(--lbx-font);
+  text-decoration: none;
+  opacity: 0.7;
+}
+html:not(.lbx-off) .lbx-jw-credit:hover {
+  opacity: 1;
+  color: var(--lbx-text);
+}
+html.lbx-off .lbx-stream,
+html.lbx-off .lbx-jw-credit {
+  display: none;
+}
+
+/* ---------- Fixes from his screenshots (03/12/26) ---------- */
+
+@keyframes lbx-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html:not(.lbx-off) {
+  /* Carousels ("Popular films this week") clipped the stat pills under the posters: keep the
+     sideways clip for the slider and let them show below it. */
+  & .carousel-wrap .carousel-mask {
+    overflow-x: clip;
+    overflow-y: visible;
+    margin-bottom: 22px;
+  }
+
+  /* /films/: "Browse by" and "Find a film" as one glass bar, filters left, search right. */
+  & .content-wrap:has(> .browse-by + #find-film) {
+    position: relative;
+  }
+  & .content-wrap > .browse-by:has(+ #find-film) {
+    float: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: auto;
+    min-height: 56px;
+    margin: 0 0 28px;
+    padding: 10px 12px 10px 18px;
+    box-sizing: border-box;
+    background: var(--lbx-glass);
+    -webkit-backdrop-filter: var(--lbx-blur);
+    backdrop-filter: var(--lbx-blur);
+    border: 1px solid var(--lbx-line);
+    border-radius: var(--lbx-r-lg);
+  }
+  & .browse-by .section-heading {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font: 600 14px var(--lbx-font);
+    color: var(--lbx-muted);
+    white-space: nowrap;
+  }
+  & .browse-by .bar-nav {
+    display: flex;
+    gap: 4px;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+  & .browse-by .bar-nav > li {
+    border: 0;
+    background: none;
+  }
+  & .browse-by .bar-nav .smenu-wrapper .smenu > label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--lbx-s2);
+    color: var(--lbx-soft);
+    font-size: 13px;
+    transition: background 150ms var(--lbx-ease), color 150ms var(--lbx-ease);
+  }
+  & .browse-by .bar-nav .smenu-wrapper .smenu > label:hover {
+    background: var(--lbx-s3);
+    color: #fff;
+  }
+  & .content-wrap > .browse-by + #find-film {
+    position: absolute;
+    top: 11px;
+    right: 12px;
+    float: none;
+    margin: 0;
+  }
+  & #find-film fieldset,
+  & #find-film .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+  }
+  & #find-film .section-heading {
+    display: none;
+  }
+  & #find-film #frm-film-search {
+    width: 240px;
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--lbx-s2);
+    border: 1px solid var(--lbx-line);
+    color: var(--lbx-text);
+    font: 13px var(--lbx-font);
+    box-shadow: none;
+    transition: width 300ms var(--lbx-ease), border-color 200ms var(--lbx-ease);
+  }
+  & #find-film #frm-film-search:focus {
+    width: 300px;
+    border-color: rgba(255, 216, 77, 0.5);
+    outline: none;
+  }
+
+  /* The analytics consent banner: its buttons were white with light text. Accept is the yellow
+     action, Reject a glass pill, Manage a plain link. */
+  & [data-test-id="allow-optional-analytics-banner"] button:has(+ button + button) {
+    background: var(--lbx-accent) !important;
+    color: var(--lbx-on-accent) !important;
+    border: 0 !important;
+  }
+  & [data-test-id="allow-optional-analytics-banner"] button:has(+ button):not(:has(+ button + button)) {
+    background: var(--lbx-s2) !important;
+    color: var(--lbx-text) !important;
+    border: 1px solid var(--lbx-line) !important;
+  }
+  & [data-test-id="allow-optional-analytics-banner"] button:last-child:not(:first-child) {
+    background: none !important;
+    color: var(--lbx-muted) !important;
+  }
+}

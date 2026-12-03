@@ -1,0 +1,85 @@
+/* Quackboxd app: rules only the Android app needs, on top of the extension's theme.css.
+   html.lbx-app is set by the app's injected script, so nothing here reaches the desktop site.
+   The app also rewrites the fixed colours of Letterboxd's own CSS (CssRecolor.java), which is
+   where most of the mobile layout's recolour happens. */
+
+/* .button-neue paints rgb(from var(--surface-color) r g b / 1): the alpha of theme.css's
+   translucent button surfaces is dropped and they turn solid white. Opaque greys instead. */
+html.lbx-app:not(.lbx-off),
+html.lbx-app:not(.lbx-off) [data-theme] {
+  --theme-button-default-surface-color: #2a2a31;
+  --theme-button-default-hover-surface-color: #34343c;
+  --theme-button-default-active-surface-color: #222228;
+}
+
+html.lbx-app:not(.lbx-off) {
+  -webkit-tap-highlight-color: rgba(255, 216, 77, 0.18);
+
+  /* The mobile header has no .site-header-bg layer: theme.css makes #header transparent for
+     the desktop glass, so here the glass goes on #header itself. */
+  & #header {
+    background: rgba(10, 10, 12, 0.72);
+    -webkit-backdrop-filter: var(--lbx-blur);
+    backdrop-filter: var(--lbx-blur);
+    border-bottom: 1px solid var(--lbx-line);
+  }
+
+  /* theme.css pads the desktop nav links into pills; the mobile icons are sprites sized to the
+     40px bar, and the padding showed the next sprite frame under them. */
+  & #header .main-nav .navitem > .navlink {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  /* The sign-in and sign-up screens (standalone flow), in the Quackify look. */
+  & .standalone-flow-panel {
+    background: var(--lbx-bg);
+    color: var(--lbx-soft);
+  }
+
+  & .standalone-flow-form-control {
+    background: #1a1a20;
+    color: var(--lbx-text);
+    border: 1px solid var(--lbx-line);
+    border-radius: 12px;
+    box-shadow: none;
+  }
+
+  & .standalone-flow-form-control:focus {
+    border-color: rgba(255, 216, 77, 0.6);
+    outline: none;
+  }
+
+  & .standalone-flow-button.-action {
+    --content-rgb: 26, 20, 0;
+  }
+
+  & .standalone-flow-button.-inline {
+    --background-color-rgb: 44, 44, 52;
+    --content-rgb: 246, 244, 238;
+  }
+
+  & .standalone-flow-panel input[type="checkbox"] {
+    accent-color: var(--lbx-accent);
+  }
+
+  /* Leftover slates that come from the page's inline styles, out of CssRecolor's reach. */
+  & .frame,
+  & a.frame {
+    box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+  }
+
+  & .release-certification-badge {
+    border-color: var(--lbx-s3);
+    color: var(--lbx-muted);
+  }
+
+  & .release-certification-badge .label {
+    color: var(--lbx-muted);
+  }
+
+  & .listitem {
+    border-color: var(--lbx-line);
+  }
+}
