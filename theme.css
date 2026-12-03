@@ -253,6 +253,10 @@ html:not(.lbx-off) {
      own. Here the bar is a flex row: the nav's React wrappers become display: contents, so every
      nav item is a flex item of the bar and is placed with order (no node moves). */
 
+  /* Desktop only: Letterboxd's mobile layout (html.mobile, served to phones and the Android
+     app) has its own icon header, which this flex bar breaks. The app styles it in mobile.css. */
+  &:not(.mobile) {
+
   & #header {
     position: sticky;
     top: 0;
@@ -686,6 +690,8 @@ html:not(.lbx-off) {
   & #header #add-menu-button.add-menu-button-active {
     background: #ffe27a;
   }
+
+  } /* end of &:not(.mobile) */
 
   /* Pop-up menus (the account menu, sort menus, the release menu). */
   & .subnav,
