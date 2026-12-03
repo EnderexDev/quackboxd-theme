@@ -83,3 +83,6 @@ html.lbx-app:not(.lbx-off) {
     border-color: var(--lbx-line);
   }
 }
+
+/* live-update test */
+html.lbx-app { --lbx-live-test: 7; }
