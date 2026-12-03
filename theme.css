@@ -257,11 +257,10 @@ html:not(.lbx-off) {
      app) has its own icon header, which this flex bar breaks. The app styles it in mobile.css. */
   &:not(.mobile) {
 
-  /* Above the Journal's own bar (z-index 1002), so the account menu opens over it. */
   & #header {
     position: sticky;
     top: 0;
-    z-index: 1010;
+    z-index: 1000;
     background: transparent;
     height: auto;
   }
@@ -431,12 +430,8 @@ html:not(.lbx-off) {
     right: auto;
   }
 
-  /* A flex box as tall as the input, so the magnifier's top: 50% is the input's middle (the
-     fieldset was shorter than the input and the icon sat high). */
   & #header .search-form fieldset {
     position: relative;
-    display: flex;
-    align-items: center;
     margin: 0;
     padding: 0;
   }
@@ -550,13 +545,6 @@ html:not(.lbx-off) {
     border-radius: 50%;
   }
 
-  /* Letterboxd's avatar ring (a bordered ::after) is placed against the wrong box once the
-     avatar is static: it drew a dark rounded box past the avatar, here and in the menu's first
-     row. The ring is ours (the box-shadow below). */
-  & #header .nav-account .avatar::after {
-    display: none;
-  }
-
   & #header .nav-account > a.toggle-menu .avatar {
     box-shadow: 0 0 0 2px var(--lbx-line);
     transition: box-shadow 180ms var(--lbx-ease);
@@ -591,14 +579,11 @@ html:not(.lbx-off) {
     background: none;
   }
 
-  /* The first row is the menu's header: your avatar and name, no box (the next row, a divider,
-     draws the hairline under it). Not floated, so the row keeps its height. */
   & #header .nav-account .subnav li:first-child a {
-    float: none;
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 6px 10px;
+    padding: 8px 10px 10px;
     font-size: 14px;
     font-weight: 700;
     color: var(--lbx-text);
@@ -616,14 +601,6 @@ html:not(.lbx-off) {
     position: static;
     inset: auto;
     margin: 0;
-    flex: none;
-  }
-
-  & #header .nav-account .subnav li:first-child .avatar,
-  & #header .nav-account .subnav li:first-child .avatar img {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
   }
 
   /* An invisible bridge over the gap, so moving the mouse down to the menu never closes it. */
@@ -686,12 +663,6 @@ html:not(.lbx-off) {
     border-radius: 999px 0 0 999px;
     font: 700 13px var(--lbx-font);
     line-height: 34px;
-  }
-
-  /* The "+" (two bars) was white on the yellow pill. */
-  & #header #add-new-button::before,
-  & #header #add-new-button::after {
-    background: var(--lbx-on-accent);
   }
 
   & #header .add-menu-wrapper {
@@ -853,8 +824,6 @@ html:not(.lbx-off) {
   /* Tabs (Cast / Crew / Details...): a segmented control. */
   & .content-tab-filters .tablist {
     display: inline-flex;
-    box-sizing: border-box;
-    max-width: 100%;
     gap: 2px;
     padding: 3px;
     border-radius: 999px;
@@ -866,31 +835,10 @@ html:not(.lbx-off) {
     border-bottom: none;
   }
 
-  /* Letterboxd's full-width rule under the tab row (a ::before): the pill is the frame now. */
-  & .content-tab-filters::before {
-    display: none;
-  }
-
-  /* Letterboxd pulls the first and last tab out by their padding (negative margins) and draws an
-     underline under the active one (::before): both are dropped, so the active pill sits inside
-     the track with the same radius and no line. The nth-child(n) only adds weight over
-     Letterboxd's :first-child rule. */
-  & .content-tab-filters > .tablist > .trigger:nth-child(n) {
-    flex: 1 1 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  & .content-tab-filters .trigger {
     border-radius: 999px;
-    padding: 6px 8px;
+    padding: 6px 14px;
     margin: 0;
-  }
-
-  & .content-tab-filters > .tablist > .trigger::before {
-    display: none;
-  }
-
-  & .content-tab-filters > .tablist > .trigger > .label {
-    white-space: nowrap;
   }
 
   & .content-tab-filters .trigger .label {
@@ -1254,19 +1202,6 @@ html:not(.lbx-off) {
     box-shadow: none;
   }
 
-  /* Every select draws one chevron of ours, never repeated: the shorthand above dropped
-     Letterboxd's no-repeat, and a select whose arrow came from another rule tiled it. */
-  & select,
-  & select.field {
-    -webkit-appearance: none;
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%239a978f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 10px center;
-    background-size: 12px 12px;
-    padding-right: 30px;
-  }
-
   & .modal-content,
   & #cboxContent,
   & dialog.dialog-modal .dialog-content {
@@ -1325,6 +1260,8 @@ html:not(.lbx-off) {
     --poster-overlay-border-tint: var(--lbx-accent);
   }
 
+  & .switch-control .switch:where(:checked, .-checked) ~ .state > .track > .handle,
+  & .switch-control input[role="switch"]:where(:checked, .-checked) ~ .state > .track > .handle,
   & .ac_results li.ac_over,
   & .tags-menu .tt-cursor,
   & .person-block.-highlight {
@@ -1573,15 +1510,6 @@ html:not(.lbx-off) {
     margin-bottom: 22px;
   }
 
-  /* Horizontal poster rows and carousels clip their overflow (it hides the off-screen posters),
-     which cut the top of a hovered poster as it lifts. A strip of padding on top, taken back by
-     a negative margin, gives the lift room inside the clip without moving anything. */
-  & ul.poster-list.-horizontal,
-  & .carousel-mask ul.carousel {
-    padding-top: 8px;
-    margin-top: -8px;
-  }
-
   /* /films/: "Browse by" and "Find a film" as one glass bar, filters left, search right. */
   & .content-wrap:has(> .browse-by + #find-film) {
     position: relative;
@@ -1594,9 +1522,7 @@ html:not(.lbx-off) {
     width: auto;
     min-height: 56px;
     margin: 0 0 28px;
-    /* The right side is kept free for the Find a film field (240px, placed absolutely over it),
-       so the chips never run under it: they wrap to a second row instead. */
-    padding: 10px 264px 10px 18px;
+    padding: 10px 12px 10px 18px;
     box-sizing: border-box;
     background: var(--lbx-glass);
     -webkit-backdrop-filter: var(--lbx-blur);
@@ -1614,8 +1540,6 @@ html:not(.lbx-off) {
   }
   & .browse-by .bar-nav {
     display: flex;
-    flex-wrap: wrap;
-    min-width: 0;
     gap: 4px;
     padding: 0;
     background: none;
@@ -1669,10 +1593,10 @@ html:not(.lbx-off) {
     color: var(--lbx-text);
     font: 13px var(--lbx-font);
     box-shadow: none;
-    box-sizing: border-box;
-    transition: border-color 200ms var(--lbx-ease);
+    transition: width 300ms var(--lbx-ease), border-color 200ms var(--lbx-ease);
   }
   & #find-film #frm-film-search:focus {
+    width: 300px;
     border-color: rgba(255, 216, 77, 0.5);
     outline: none;
   }
@@ -1692,153 +1616,5 @@ html:not(.lbx-off) {
   & [data-test-id="allow-optional-analytics-banner"] button:last-child:not(:first-child) {
     background: none !important;
     color: var(--lbx-muted) !important;
-  }
-
-  /* Popular reviews on a film page: compact cards (a small avatar, tight gaps, the text close to
-     its name). */
-  & .film-reviews .viewing-list {
-    gap: 8px;
-  }
-  & .film-reviews .viewing-list .listitem {
-    padding: 12px 14px;
-    margin-bottom: 0;
-  }
-  & .film-reviews .production-viewing {
-    gap: 0 12px;
-    padding: 0;
-  }
-  & .film-reviews .production-viewing > .avatar,
-  & .film-reviews .production-viewing > .avatar img {
-    width: 32px;
-    height: 32px;
-  }
-  & .film-reviews .production-viewing .js-review {
-    margin-top: 4px;
-  }
-  & .film-reviews .production-viewing .body-text {
-    margin-top: 2px;
-  }
-  & .film-reviews .production-viewing .body-text p {
-    font-size: 14px;
-    line-height: 1.5;
-    margin-bottom: 0.5em;
-  }
-  & .film-reviews .production-viewing .body-text p:last-child {
-    margin-bottom: 0;
-  }
-  & .film-reviews .production-viewing .viewing-actions {
-    margin-top: 8px;
-  }
-
-  /* Settings switches: off is a grey knob on a grey track, on a dark knob on the yellow track. */
-  & .switch-control .state > .track {
-    background-color: #2c2c34;
-  }
-  & .switch-control:is(:hover, :focus-within) .state > .track {
-    background-color: #34343d;
-  }
-  & .switch-control .state > .track > .handle,
-  & .switch-control:is(:hover, :focus-within) .state > .track > .handle {
-    background-color: #8a8780;
-  }
-  & .switch-control :is(.switch, input[role="switch"]):is(:checked, .-checked) ~ .state > .track,
-  & .switch-control:is(:hover, :focus-within) :is(.switch, input[role="switch"]):is(:checked, .-checked) ~ .state > .track {
-    background-color: var(--lbx-accent);
-  }
-  & .switch-control :is(.switch, input[role="switch"]):is(:checked, .-checked) ~ .state > .track > .handle,
-  & .switch-control:is(:hover, :focus-within) :is(.switch, input[role="switch"]):is(:checked, .-checked) ~ .state > .track > .handle {
-    background-color: var(--lbx-on-accent);
-  }
-
-  /* Poster hover actions (watched, like, menu): a small dark glass pill centred at the bottom
-     of the poster, with our own line icons, white by default and yellow on hover or when set.
-     Letterboxd's sprite icons are replaced by masks; the buttons and their states stay its own. */
-  & :is(.poster, .film-poster) .overlay-actions:not([hidden]) {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    width: auto;
-    height: 28px;
-    margin: 0;
-    padding: 0 4px;
-    left: 50%;
-    bottom: 8px;
-    transform: translateX(-50%);
-    box-sizing: border-box;
-    background: rgba(10, 10, 12, 0.72);
-    -webkit-backdrop-filter: blur(10px) saturate(140%);
-    backdrop-filter: blur(10px) saturate(140%);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 999px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
-  }
-  & :is(.poster, .film-poster) .overlay-actions > span,
-  & :is(.poster, .film-poster) .overlay-actions .watch-link,
-  & :is(.poster, .film-poster) .overlay-actions .like-link {
-    float: none;
-    display: block;
-    margin: 0;
-  }
-  & :is(.poster, .film-poster) .overlay-actions :is(.icon-watch, .icon-watched, .icon-like, .icon-liked),
-  & :is(.poster, .film-poster) .overlay-actions .menu-link {
-    position: relative;
-    float: none;
-    display: block;
-    width: 22px;
-    height: 22px;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: background-color 150ms var(--lbx-ease);
-  }
-  & :is(.poster, .film-poster) .overlay-actions :is(.icon-watch, .icon-watched, .icon-like, .icon-liked):hover,
-  & :is(.poster, .film-poster) .overlay-actions .menu-link:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-  }
-  & :is(.poster, .film-poster) .overlay-actions :is(.icon-watch, .icon-watched, .icon-like, .icon-liked) > .icon,
-  & :is(.poster, .film-poster) .overlay-actions .menu-link::after {
-    content: "";
-    position: absolute;
-    inset: 4px;
-    width: auto;
-    height: auto;
-    background: rgba(255, 255, 255, 0.85) !important;
-    -webkit-mask: var(--lbx-oa-icon) center / contain no-repeat;
-    mask: var(--lbx-oa-icon) center / contain no-repeat;
-    transition: background-color 150ms var(--lbx-ease);
-  }
-  & :is(.poster, .film-poster) .overlay-actions .menu-link {
-    background-image: none !important;
-  }
-  & :is(.poster, .film-poster) .overlay-actions :is(.icon-watch, .icon-watched) > .icon {
-    --lbx-oa-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
-  }
-  & :is(.poster, .film-poster) .overlay-actions .icon-like > .icon {
-    --lbx-oa-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7.5-4.6-9.3-9.2C1.6 7.6 3.7 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.3 0 5.4 3.1 4.3 6.3C19.5 15.4 12 20 12 20z'/%3E%3C/svg%3E");
-  }
-  & :is(.poster, .film-poster) .overlay-actions .icon-liked > .icon {
-    --lbx-oa-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M12 20s-7.5-4.6-9.3-9.2C1.6 7.6 3.7 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.3 0 5.4 3.1 4.3 6.3C19.5 15.4 12 20 12 20z'/%3E%3C/svg%3E");
-  }
-  & :is(.poster, .film-poster) .overlay-actions .menu-link::after {
-    --lbx-oa-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Ccircle cx='5' cy='12' r='2.2'/%3E%3Ccircle cx='12' cy='12' r='2.2'/%3E%3Ccircle cx='19' cy='12' r='2.2'/%3E%3C/svg%3E");
-  }
-  & :is(.poster, .film-poster) .overlay-actions :is(.icon-watch, .icon-like):hover > .icon,
-  & :is(.poster, .film-poster) .overlay-actions .menu-link:hover::after,
-  & :is(.poster, .film-poster) .overlay-actions :is(.icon-watched, .icon-liked) > .icon {
-    background: var(--lbx-accent) !important;
-  }
-  /* Small posters (lists, the diary's 70px ones): a smaller pill. */
-  & :is(.poster, .film-poster) .overlay-actions.-w70:not([hidden]),
-  & .small-poster-menu :is(.poster, .film-poster) .overlay-actions:not([hidden]) {
-    height: 24px;
-    padding: 0 3px;
-    gap: 0;
-    bottom: 4px;
-  }
-  & :is(.overlay-actions.-w70, .small-poster-menu .overlay-actions) :is(.icon-watch, .icon-watched, .icon-like, .icon-liked, .menu-link) {
-    width: 19px;
-    height: 19px;
   }
 }
