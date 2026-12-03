@@ -468,34 +468,269 @@ const PT = {
   Contact: "Contato", "Load more": "Carregar mais", Cancel: "Cancelar", Save: "Salvar",
   Sections: "Seções", "Show your activity": "Mostrar tua atividade", Synopsis: "Sinopse",
   "Report this page": "Denunciar esta página", "Rating Distribution": "Distribuição das notas", Close: "Fechar", Delete: "Apagar", Edit: "Editar", Follow: "Seguir", Unfollow: "Deixar de seguir",
+  // Search results
+  "Show results for": "Mostrar resultados de", "Show more results": "Mostrar mais resultados",
+  "Advanced search help": "Ajuda da busca avançada", "…more": "…mais", "Star of": "Atuou em",
+  // Home, lists, stories
+  "Welcome back,": "Bem-vindo de volta,",
+  "Here’s what your friends have been watching…": "Veja o que teus amigos andam assistindo…",
+  "Recent Stories": "Matérias recentes", "All HQs": "Todos os HQs", "Read Story": "Ler matéria",
+  "Recent Showdowns": "Showdowns recentes", "In progress": "Em andamento", "Recent News": "Notícias recentes",
+  "Collect, curate, and share.": "Colecione, organize e compartilhe.",
+  "Lists are the perfect way to group films.": "Listas são o jeito perfeito de agrupar filmes.",
+  "Created by": "Criada por", "Recently liked": "Curtidas recentemente", "Crew lists": "Listas da equipe",
+  "Popular Lists": "Listas populares", "Like this list?": "Curtiu esta lista?",
+  "Clone this list": "Clonar esta lista", Stats: "Estatísticas", Tagged: "Tags",
+  "You’ve watched": "Tu viu", "List Order": "Ordem da lista", Prev: "Anterior",
+  "films watched": "filmes vistos", "Edit Profile": "Editar perfil", "Recent activity": "Atividade recente",
+  // Diary and watchlist
+  "Visibility Filters": "Filtros de visibilidade", "Watched Date": "Data em que viu",
+  "Diary Year": "Ano do diário", "Edit this entry": "Editar este registro",
+  "Make this list private": "Tornar esta lista privada", "Import to watchlist…": "Importar para a watchlist…",
+  "How to add": "Como adicionar", "Add a Title": "Adicionar um título",
+  // Film page
+  "Show All": "Mostrar tudo", "Related Films": "Filmes relacionados", "Powered by": "Fornecido por",
+  "Watch now": "Assistir agora", "Read post": "Ler post", "View Profiles": "Ver perfis",
+  "Releases by Date": "Lançamentos por data", "Theatrical limited": "Cinema (limitado)", Themes: "Temas",
+  "Copy URL to Clipboard": "Copiar link", "Tweet a link": "Postar o link no X",
+  "Share to Facebook": "Compartilhar no Facebook", "Remove Ads": "Remover anúncios",
+  // Log and review form
+  "I watched…": "Eu vi…", "Add to your films…": "Adicionar aos teus filmes…",
+  "Edit diary entry": "Editar registro do diário", "Watched on": "Visto em",
+  "I’ve watched this before": "Já vi antes", "Contains spoilers": "Contém spoilers",
+  "Add to your diary?": "Adicionar ao diário?",
+  // Footer
+  "Year in Review": "Retrospectiva do ano", Gifts: "Presentes", "Mobile site": "Site para celular",
+  "Manage cookies": "Gerenciar cookies", "Privacy notice": "Aviso de privacidade",
+  "Terms of use": "Termos de uso", "Film data": "Dados dos filmes",
+  "© Letterboxd Limited. Made by": "© Letterboxd Limited. Feito por",
+  "in Aotearoa New Zealand.": "em Aotearoa, Nova Zelândia.",
 };
+
+// Short words that only mean an interface string inside one part of the page, and pieces of a
+// sentence Letterboxd splits across nodes, where every piece is translated or none.
+// A scope is a CSS selector tested on the text's parent, or a function of it.
+const MONTHS = { Jan: "jan", Feb: "fev", Mar: "mar", Apr: "abr", May: "mai", Jun: "jun", Jul: "jul",
+  Aug: "ago", Sep: "set", Oct: "out", Nov: "nov", Dec: "dez" };
+const onSettings = () => location.pathname.startsWith("/settings");
+const PT_SCOPED = [
+  ["#search-filter", {
+    All: "Tudo", "Original Lists": "Listas originais", Stories: "Matérias",
+    "Cast, Crew or Studios": "Elenco, equipe ou estúdios", "Members or HQs": "Membros ou HQs",
+    "Journal articles": "Artigos do Jornal", "Podcast episodes": "Episódios de podcast",
+    "Full-text search": "Busca no texto",
+  }],
+  [".all-link, .section-heading a", { All: "Tudo" }],
+  [".js-film-availability-link", { All: "Todos os", services: "serviços" }],
+  ["[data-component-class=MemberActivity]", { Show: "Mostrar", your: "tua", activity: "atividade" }],
+  ["a[href='/pro/']", { Go: "Seja", "to change images": "para trocar imagens", "to customize": "para personalizar", "this list": "esta lista" }],
+  ["a.context", { "Review by": "Crítica de" }],
+  [".crewrole", {
+    Directors: "Direção", Producers: "Produção", Writers: "Roteiro", Editors: "Montagem",
+    Casting: "Seleção de elenco", "Asst. Director": "Assist. de direção",
+    "Assistant Director": "Assistente de direção", "Asst. Directors": "Assist. de direção",
+    "Exec. Producer": "Produção executiva", "Exec. Producers": "Produção executiva",
+    "Executive Producer": "Produção executiva", "Executive Producers": "Produção executiva",
+    Lighting: "Iluminação", "Production Design": "Direção de arte", "Art Direction": "Direção de arte",
+    "Set Decoration": "Cenografia", "Visual Effects": "Efeitos visuais",
+    "Special Effects": "Efeitos especiais", Composers: "Trilha sonora", Sound: "Som",
+    "Costume Design": "Figurino", Makeup: "Maquiagem", Hairstyling: "Cabelo", Stunts: "Dublês",
+    Choreography: "Coreografia", Camera: "Câmera", "Camera Operator": "Operação de câmera",
+    "Additional Directing": "Direção adicional", "Original Writer": "Autor original",
+    Story: "Argumento", Songs: "Canções", Cinematographers: "Fotografia", Animation: "Animação",
+    "Title Design": "Design de títulos",
+  }],
+  ["a[href^='/films/genre/']", {
+    Action: "Ação", Adventure: "Aventura", Animation: "Animação", Comedy: "Comédia", Crime: "Crime",
+    Documentary: "Documentário", Drama: "Drama", Family: "Família", Fantasy: "Fantasia",
+    History: "História", Horror: "Terror", Music: "Música", Mystery: "Mistério", Romance: "Romance",
+    "Science Fiction": "Ficção científica", Thriller: "Suspense", "TV Movie": "Filme para TV",
+    War: "Guerra", Western: "Faroeste",
+  }],
+  [".release-table-title, .release-table .type, .js-release-tab-label, .smenu-menu, .smenu", {
+    Premiere: "Estreia", Date: "Data", Added: "Adicionado em",
+  }],
+  ["th, thead", {
+    Count: "Quantidade", Month: "Mês", Day: "Dia", Film: "Filme", Released: "Lançamento",
+    Rewatch: "Revisto", Review: "Crítica",
+  }],
+  [".month, [class*=datepicker]", MONTHS],
+  ["[class*=datepicker]", { Mo: "S", Tu: "T", We: "Q", Th: "Q", Fr: "S", Sa: "S", Su: "D" }],
+  [".updated", { Updated: "Atualizada" }],
+  [".form-note", { Press: "Pressione", "to complete,": "para completar,", "to create": "para criar" }],
+  [".diary-entry-form-wizard-backtrigger", { Back: "Voltar" }],
+  ["form", { Post: "Publicar" }],
+  [".reveal", { more: "mais" }],
+  [".sourcecategory", { Watch: "Assistir", News: "Notícias", Read: "Ler", Listen: "Ouvir", Interview: "Entrevista" }],
+  ["footer", { fans: "fãs", from: "do" }],
+  [onSettings, {
+    // Header and tabs
+    "Account Settings": "Configurações da conta", "Upgrade to": "Assine o",
+    "for additional features": "para ter mais recursos", Subscribe: "Assinar",
+    Auth: "Acesso", Connections: "Conexões", Notifications: "Notificações",
+    "Stores & Streaming": "Lojas e streaming", Data: "Dados", "Account Data": "Dados da conta",
+    "Deactivate account": "Desativar conta",
+    // Profile
+    "Edit username": "Editar nome de usuário", Username: "Nome de usuário", "Given name": "Nome",
+    "Family name": "Sobrenome", "Email address": "E-mail", Location: "Localização", Website: "Site",
+    Pronoun: "Pronome", "(Help)": "(Ajuda)", Posters: "Pôsteres", Replies: "Respostas",
+    "Include profile in the": "Incluir perfil na seção", section: " ", "Adult content": "Conteúdo adulto",
+    "Favorite Films": "Filmes favoritos", "Drag posters to reorder.": "Arraste os pôsteres para reordenar.",
+    // Auth
+    Password: "Senha", "Change password": "Alterar senha", "Current password": "Senha atual",
+    "New password": "Nova senha", "Confirm new password": "Confirme a nova senha", Change: "Alterar",
+    "Two-Factor Authentication": "Autenticação em dois fatores",
+    "Enable two-factor authentication": "Ativar autenticação em dois fatores", Enable: "Ativar",
+    "Two-factor authentication (2FA,": "A autenticação em dois fatores (2FA,", "learn more": "saiba mais",
+    ") adds an additional level of security to your account by requiring more than just a password to sign in.":
+      ") protege mais tua conta, pedindo mais que só a senha para entrar.",
+    "Two-factor auth code": "Código de dois fatores",
+    // Avatar
+    "Drag and drop image": "Arraste e solte a imagem", "Select New Avatar": "Escolher novo avatar",
+    "Load from": "Carregar do", Remove: "Remover", Rotate: "Girar", "Save Avatar": "Salvar avatar",
+    "Avatars must be": "Avatares devem estar em", or: "ou",
+    "format with maximum dimensions of 4,096px. If you connect your": "com no máximo 4.096px. Se tu conectar tua",
+    "X account": "conta do X", "or have a": "ou tiver um",
+    "these may be used, but uploading your own takes precedence.": "eles podem ser usados, mas a imagem que tu enviar tem prioridade.",
+    // Connections
+    "X (formerly Twitter)": "X (antigo Twitter)",
+    "Connect your X (formerly Twitter) account to display a link on your profile page and grab your avatar picture.":
+      "Conecte tua conta do X (antigo Twitter) para mostrar um link no teu perfil e usar a foto dela como avatar.",
+    "You can share Letterboxd links on X without connecting your account.":
+      "Tu pode compartilhar links do Letterboxd no X sem conectar tua conta.",
+    "Learn about": "Saiba mais sobre",
+    "auto-publishing your content to other platforms.": "a publicação automática do teu conteúdo em outras plataformas.",
+    Connect: "Conectar",
+    // Notifications
+    "Email notifications": "Notificações por e-mail", General: "Geral",
+    "New followers": "Novos seguidores", "New comments in subscribed threads": "Novos comentários nas conversas que sigo",
+    "Only send activity notifications for members you follow": "Só avisar sobre atividade de membros que sigo",
+    "Personalized suggestions for": "Sugestões personalizadas da", "Reminders when": "Lembretes quando os",
+    "Letterboxd Video Store rentals": "aluguéis da Letterboxd Video Store", "are about to expire": "estiverem para expirar",
+    "A weekly": "O resumo semanal", "summary of community activity": "da atividade da comunidade",
+    "Occasional Letterboxd news": "Notícias ocasionais do Letterboxd",
+    "Our fortnightly": "A newsletter quinzenal",
+    "newsletters, covering theatrical and streaming-release highlights and other movie news":
+      "traz os destaques das estreias no cinema e no streaming e outras notícias de cinema",
+    "Our monthly": "A newsletter mensal",
+    "newsletter, covering restorations, re-releases and repertory screenings":
+      "traz restaurações, relançamentos e sessões de repertório",
+    "Letterboxd will": "O Letterboxd", never: "nunca",
+    "share your email address with a third party. Partner offers are emails from Letterboxd about exclusive content, screening invitations, giveaways, discounts or similar.":
+      "compartilha teu e-mail com terceiros. As ofertas de parceiros são e-mails do Letterboxd sobre conteúdo exclusivo, convites para sessões, sorteios, descontos e afins.",
+    "Scan or copy the 2FA setup key below into an app like": "Escaneie ou copie a chave de configuração do 2FA abaixo num app como",
+    ", or store it in your browser, OS or third-party password manager.": ", ou guarde no navegador, no sistema ou num gerenciador de senhas.",
+    "Can’t scan?": "Não consegue escanear?", "Show 2FA setup key": "Mostrar a chave do 2FA",
+    "Your setup key for 2FA": "Tua chave de configuração do 2FA",
+    "Add this key to your authenticator app or password manager.": "Adicione esta chave ao teu app autenticador ou gerenciador de senhas.",
+    "I’m at least 18 years old and consent to seeing visual content of an adult nature in friends’ activity and search results":
+      "Tenho pelo menos 18 anos e aceito ver conteúdo visual adulto na atividade dos amigos e nos resultados de busca",
+    "Example use:": "Exemplo:",
+    "Pick a favorite film": "Escolha um filme favorito", "Name of Film": "Nome do filme",
+    "Our awards-season newsletters (including": "As newsletters da temporada de prêmios (incluindo",
+    "), covering red-carpet news and views": "), com notícias e opiniões do tapete vermelho",
+    "Occasional offers from trusted": "Ofertas ocasionais de", partners: "parceiros de confiança",
+    "(sent by Letterboxd)": "(enviadas pelo Letterboxd)",
+    "Push notifications—":"Notificações push: ", "New likes for your reviews": "Novas curtidas nas tuas críticas",
+    "New likes for your lists": "Novas curtidas nas tuas listas",
+    "Platform and account alerts": "Alertas da plataforma e da conta", "Suggestions for": "Sugestões de",
+    "Letterboxd content": "conteúdo do Letterboxd",
+    "You have no devices registered for push notifications.": "Nenhum aparelho registrado para notificações push.",
+    // Stores and data
+    "Including iTunes": "Inclui o iTunes", "UK physical media": "Mídia física do Reino Unido",
+    "Upgrade to a": "Assine uma", "Pro account": "conta Pro",
+    "to select and filter by additional services you subscribe to.": "para escolher e filtrar outros serviços que tu assina.",
+    "Select from any service/country pairing on": "Escolha qualquer par de serviço e país do",
+    "as well as all Apple TV countries.": "e todos os países da Apple TV.", "Become a Pro!": "Seja Pro!",
+    "Account data": "Dados da conta",
+    "Import data to your account, or export your account in CSV format:": "Importe dados para tua conta ou exporte tua conta em CSV:",
+    "Import your data": "Importar teus dados", "Export your data": "Exportar teus dados",
+    "Choose which marketing emails we send you in": "Escolha quais e-mails de marketing a gente te manda em",
+  }],
+];
+// Only text whose trimmed form is a key of some scope pays for the closest() calls.
+const SCOPED_KEYS = new Set(PT_SCOPED.flatMap(([, dict]) => Object.keys(dict)));
+
+const count = (one, many) => (m, n) => `${n} ${n === "1" ? one : many}`;
 const PT_PATTERNS = [
   [/^Show (\d+) more$/, "Mostrar mais $1"],
-  [/^([\d.,]+[KM]?) likes?$/, "$1 curtidas"],
-  [/^(\d+) mins?$/, "$1 min"],
-  [/^([\d.,]+[KM]?) fans$/, "$1 fãs"],
+  [/^([\d.,]+[KM]?)\s+likes?$/, count("curtida", "curtidas")],
+  [/^(\d+)\s+mins?$/, "$1 min"],
+  [/^(\d+)\s+mins?(\s+)More at$/, "$1 min$2Mais em"],
+  [/^([\d.,]+[KM]?)\s+fans$/, "$1 fãs"],
   [/^There are ([\d,.]+) films\.$/, "Há $1 filmes."],
-  [/^([\d,.]+) films watched$/, "$1 filmes vistos"],
+  [/^([\d,.]+)\s+films watched$/, "$1 filmes vistos"],
+  [/^([\d.,]+[KM]?)\s+films?$/, count("filme", "filmes")],
+  [/^([\d.,]+[KM]?)\s+reviews?$/, count("crítica", "críticas")],
+  [/^([\d.,]+[KM]?)\s+lists?$/, count("lista", "listas")],
+  [/^(\d+) out of 5$/, "$1 de 5"],
+  [/^of ([\d,.]+)$/, "de $1"],
+  [/^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})$/, (m, d, mo, y) => `${d} ${MONTHS[mo]} ${y}`],
+  [/^(January|February|March|April|May|June|July|August|September|October|November|December), (\d{4})$/,
+    (m, mo, y) => `${["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
+      "setembro", "outubro", "novembro", "dezembro"][Object.keys(MONTHS).indexOf(mo.slice(0, 3))]} de ${y}`],
+  [/^(a|an|\d+) (minute|hour|day|week|month|year)s? ago$/, (m, n, unit) => {
+    const one = n === "a" || n === "an";
+    const pt = { minute: ["minuto", "minutos"], hour: ["hora", "horas"], day: ["dia", "dias"],
+      week: ["semana", "semanas"], month: ["mês", "meses"], year: ["ano", "anos"] }[unit];
+    return `há ${one ? "1" : n} ${pt[one || n === "1" ? 0 : 1]}`;
+  }],
+  [/^Star of (\d+) films?, including$/, (m, n) => `Atuou em ${n} ${n === "1" ? "filme" : "filmes"}, entre eles`],
+];
+// A label in front of text a person or the catalogue wrote (alternative titles, a search query,
+// a story's source, a member's name): only the anchored label is replaced, the rest stays as is.
+const PT_PREFIXES = [
+  [/^Showing matches for /, "Resultados para "],
+  [/^Alternative titles: /, "Títulos alternativos: "],
+  [/^Original title: /, "Título original: "],
+  [/^Also known as: /, "Também conhecido como: "],
+  [/^Story by /, "Matéria de "],
+  [/^Follow (?=\S)/, "Seguir ", ".button-text"],
+  [/^Following (?=\S)/, "Seguindo ", ".button-text"],
 ];
 const PT_SKIP =
-  "script, style, textarea, input, select, [contenteditable], .body-text, .review, .collapsible-text, " +
+  "script, style, textarea, input, select, [contenteditable], .review, .collapsible-text, " +
   ".frame-title, .headline-1, .title-1, .film-title-wrapper, " +
-  ".displayname, .person-display-name, .list-title, .text-sluglist, .cast-list, .tag, .lbx-stream, .lbx-none";
+  ".displayname, .person-display-name, .list-title, .text-sluglist, .cast-list, .tag, a[href*='/tag/'], " +
+  ".lbx-stream, .lbx-none";
+const PT_INSIDE_SKIP = "a[href^='/films/genre/'], #has-cast-overflow, .sourcecategory, .collapsible-text .reveal";
 const translated = new Map(); // text node -> its English original, to undo when switched off
 
-function translateFrom(text) {
+function inScope(parent, scope) {
+  return typeof scope === "function" ? scope(parent) : Boolean(parent.closest(scope));
+}
+
+function translateFrom(text, parent) {
   const raw = text;
   const trimmed = raw.trim();
-  if (!trimmed || trimmed.length > 80) return null;
-  let out = PT[trimmed] ?? PT[raw];
-  if (out === undefined) {
+  if (!trimmed) return null;
+  // Letterboxd glues some labels with no-break spaces ("Mobile&nbsp;site") or breaks them over
+  // template lines: any run of white space is looked up as one space.
+  const key = trimmed.replace(/\s+/g, " ");
+  let out;
+  if (parent && SCOPED_KEYS.has(key)) {
+    for (const [scope, dict] of PT_SCOPED) {
+      if (dict[key] !== undefined && inScope(parent, scope)) {
+        out = dict[key];
+        break;
+      }
+    }
+  }
+  if (out === undefined) out = PT[key] ?? PT[raw];
+  if (out === undefined && trimmed.length <= 80) {
     for (const [re, to] of PT_PATTERNS) if (re.test(trimmed)) {
       out = trimmed.replace(re, to);
       break;
     }
   }
+  if (out === undefined && parent) {
+    for (const [re, to, scope] of PT_PREFIXES) if (re.test(trimmed) && (!scope || inScope(parent, scope))) {
+      out = trimmed.replace(re, to);
+      break;
+    }
+  }
   if (out === undefined) return null;
-  return PT[raw] !== undefined ? out : raw.replace(trimmed, out);
+  return PT[raw] !== undefined && out === PT[raw] ? out : raw.replace(trimmed, out);
 }
 
 // A link straight to a film, a list or someone's review shows a title: never translated. Deeper
@@ -510,8 +745,20 @@ function inTitleLink(el) {
 
 function translateNode(node) {
   const parent = node.parentElement;
-  if (!parent || parent.closest(PT_SKIP) || inTitleLink(parent)) return;
-  const to = translateFrom(node.nodeValue);
+  if (!parent) return;
+  // Letterboxd's own labels inside skipped blocks: a genre link (one of the fixed genres) in a
+  // list of names, the cast list's "Show All…", a story's category in front of its blurb.
+  if (!parent.matches(PT_INSIDE_SKIP)) {
+    if (parent.closest(PT_SKIP)) return;
+    // .body-text holds what people wrote (reviews, bios, list notes), except Letterboxd's own
+    // footnotes and the settings page's help paragraphs.
+    const body = parent.closest(".body-text");
+    if (body && !body.matches(".footnote") && !onSettings()) return;
+  }
+  // A review's heading ("Review by <name>") is a link to the review: only its own label is
+  // translated there (the name sits in .displayname, which is skipped).
+  if (inTitleLink(parent) && !(parent.matches("a.context") && node.nodeValue.trim() === "Review by")) return;
+  const to = translateFrom(node.nodeValue, parent);
   if (to === null || to === node.nodeValue) return;
   translated.set(node, node.nodeValue);
   node.nodeValue = to;
