@@ -36,10 +36,36 @@ function applySettings() {
 root.classList.toggle("lbx-off", !settings.enabled);
 root.classList.toggle("lbx-ads", Boolean(settings.showAds));
 
+// The avatar cropper (Settings > Avatar) measures the page in screen pixels and places the image
+// in CSS pixels, so under the zoom the image landed off its circle. The zoom is off from the
+// moment a file reaches the uploader (capture phase: before the cropper starts) until the crop
+// step closes (saved or cancelled).
+let cropping = false;
+function onUploaderFile(e) {
+  if (cropping || !(e.target instanceof Element) || !e.target.closest(".media-uploader")) return;
+  cropping = true;
+  applyZoom();
+  // A file that never opens the crop step (a wrong type) gives the zoom back after 10 seconds.
+  let seen = false;
+  let ticks = 0;
+  const timer = setInterval(() => {
+    const crop = document.querySelector(".media-uploader-state.-crop");
+    const open = Boolean(crop && crop.getClientRects().length);
+    seen = seen || open;
+    ticks += 1;
+    if (open || (!seen && ticks < 20)) return;
+    clearInterval(timer);
+    cropping = false;
+    applyZoom();
+  }, 500);
+}
+document.addEventListener("change", onUploaderFile, true);
+document.addEventListener("drop", onUploaderFile, true);
+
 // The site is a fixed 950px column; on a big monitor it is scaled up like browser zoom would,
 // one step per 5%, from 1440px wide and up to 1.75x.
 function applyZoom() {
-  if (!settings.enabled || !settings.autoScale) {
+  if (!settings.enabled || !settings.autoScale || cropping) {
     root.style.removeProperty("--lbx-zoom");
     return;
   }
