@@ -979,6 +979,21 @@ const PT_SCOPED = [
     "Import data to your account, or export your account in CSV format:": "Importe dados para tua conta ou exporte tua conta em CSV:",
     "Import your data": "Importar teus dados", "Export your data": "Exportar teus dados",
     "Choose which marketing emails we send you in": "Escolha quais e-mails de marketing a gente te manda em",
+    // The Export your data window, split around <abbr>CSV</abbr>
+    "We value your right to retrieve any data you’ve given us. Click below to generate a zip file containing":
+      "Tu tem o direito de pegar de volta qualquer dado que nos deu. Clique abaixo para gerar um zip com arquivos",
+    "s of your profile, films, reviews, lists and more. This data export includes your deleted content and reviews of deleted titles.":
+      " do teu perfil, filmes, críticas, listas e mais. A exportação inclui o conteúdo que tu apagou e as críticas de títulos que saíram do site.",
+    "Comma-Separated Values format": "Formato de valores separados por vírgula",
+    "Export Data": "Exportar dados",
+    // The Deactivate account window
+    "By deactivating your account, you will no longer be able to sign in, your activity will be removed from Letterboxd and your username might be claimed by another member. Following deactivation, we will email you options to expedite deletion, or to recover your account.":
+      "Ao desativar tua conta, tu não vai mais conseguir entrar, tua atividade sai do Letterboxd e outro membro pode ficar com teu nome de usuário. Depois da desativação, a gente te manda um e-mail com opções para apressar a exclusão ou recuperar a conta.",
+    "Account password": "Senha da conta",
+    "You can request all content associated with your account be permanently deleted from our servers. Deletion requests take between 30 and 90 days to complete, during which time the account may be recovered. Once permanently deleted, accounts cannot be recovered.":
+      "Tu pode pedir que todo o conteúdo da tua conta seja apagado de vez dos nossos servidores. O pedido leva de 30 a 90 dias para ser concluído, e nesse tempo a conta ainda pode ser recuperada. Depois de apagada de vez, a conta não volta mais.",
+    "Permanently delete this account": "Apagar esta conta de vez",
+    "Deactivate Account": "Desativar conta",
     // "[Any] custom posters will be shown", "[Anyone] can reply to your content": a select and
     // the rest of its sentence.
     "custom posters will be shown": "pôster personalizado será mostrado",
