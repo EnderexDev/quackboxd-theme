@@ -741,6 +741,7 @@ const MONTHS = { Jan: "jan", Feb: "fev", Mar: "mar", Apr: "abr", May: "mai", Jun
   Aug: "ago", Sep: "set", Oct: "out", Nov: "nov", Dec: "dez" };
 const onSettings = () => location.pathname.startsWith("/settings");
 const onJournal = () => location.pathname.startsWith("/journal");
+const onImport = () => location.pathname.startsWith("/import");
 const GENRE_LINK = "a[href*='/genre/']";
 const PT_SCOPED = [
   ["#search-filter", {
@@ -896,6 +897,26 @@ const PT_SCOPED = [
   [".reveal", { more: "mais" }],
   [".sourcecategory", { Watch: "Assistir", News: "Notícias", Read: "Ler", Listen: "Ouvir", Interview: "Entrevista" }],
   ["footer", { fans: "fãs", from: "do" }],
+  // /import/ (Import your data in the settings). Its sentences are split around links (Films,
+  // Diary and Ratings come from the main dictionary), so the short pieces stay on this page.
+  [onImport, {
+    "Import your watched titles": "Importe os títulos que tu viu",
+    "Letterboxd’s importer is usually available just to Pro members, but for a limited time we’ve opened it to all!":
+      "O importador do Letterboxd costuma ser só para membros Pro, mas por tempo limitado está aberto para todos!",
+    "Use this importer to add data to your account (including your": "Use o importador para adicionar dados à tua conta (incluindo teus",
+    and: "e",
+    "You’ll be able to preview the results before confirming the import.": "Tu vai ver uma prévia do resultado antes de confirmar a importação.",
+    "The importer supports CSV files with UTF-8 encoding, containing up to 1,900 titles.":
+      "O importador aceita arquivos CSV em UTF-8, com até 1.900 títulos.",
+    "Please split larger files into multiple parts and include column names in each file.":
+      "Divida arquivos maiores em várias partes e coloque os nomes das colunas em cada uma.",
+    "Learn more about the importer.": "Saiba mais sobre o importador.",
+    "IMPORTANT: this importer is for": "IMPORTANTE: este importador é para",
+    "watched titles": "títulos que tu viu",
+    ". You may alternatively": ". Se preferir, tu pode",
+    "import to your watchlist": "importar para a tua watchlist", or: "ou", "import to a list": "importar para uma lista",
+    "Select a File": "Escolher arquivo", "Start Import": "Começar importação",
+  }],
   [onSettings, {
     // Header and tabs
     "Account Settings": "Configurações da conta", "Upgrade to": "Assine o",
