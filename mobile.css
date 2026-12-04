@@ -43,6 +43,166 @@ html.lbx-app:not(.lbx-off) {
     background: none;
   }
 
+  /* ---------- The menu (☰): one panel, no uppercase, line icons like the desktop ---------- */
+
+  /* Opaque: inside the header's own backdrop filter a second one blurs nothing, and the page
+     showed through. */
+  & #mobile-nav {
+    background: var(--lbx-bg);
+    border-bottom: 1px solid var(--lbx-line);
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.55);
+  }
+
+  & #mobile-nav > ul {
+    padding: 8px 16px 14px;
+  }
+
+  & #mobile-nav,
+  & #mobile-nav * {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+  }
+
+  /* The account: avatar and name, then its links as a two-column card. */
+  & #mobile-nav .nav-account > a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 4px;
+    font: 600 16px var(--lbx-font);
+    color: var(--lbx-text);
+  }
+
+  & #mobile-nav .nav-account > a > .icon {
+    display: none;
+  }
+
+  /* relative: the avatar's ring is an absolute ::after that stretched over the whole row. */
+  & #mobile-nav .nav-account > a .avatar {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    margin: 0;
+    border-radius: 50%;
+    overflow: hidden;
+  }
+
+  & #mobile-nav .nav-account > a .avatar img {
+    width: 100%;
+    height: 100%;
+  }
+
+  & #mobile-nav .nav-account .subnav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin: 0 0 6px;
+    padding: 6px;
+    background: var(--lbx-glass-strong);
+    border: 1px solid var(--lbx-line);
+    border-radius: var(--lbx-r-md);
+    box-shadow: none;
+  }
+
+  & #mobile-nav .nav-account .subnav li {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  & #mobile-nav .nav-account .subnav li::before,
+  & #mobile-nav .nav-account .subnav li::after {
+    display: none;
+  }
+
+  /* Letterboxd's dividers start a new group: a new row with a little air, no line. */
+  & #mobile-nav .nav-account .subnav li.divider:not(:first-child) {
+    grid-column-start: 1;
+    margin-top: 8px;
+  }
+
+  /* Its row neighbour in the second column gets the same air, so the two line up. */
+  & #mobile-nav .nav-account .subnav li.divider:not(:first-child, .-twocolumns) + li:not(.divider) {
+    margin-top: 8px;
+  }
+
+  & #mobile-nav .nav-account .subnav li.-twocolumns {
+    grid-column: 1 / -1;
+  }
+
+  & #mobile-nav .nav-account .subnav a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font: 500 15px var(--lbx-font);
+    color: var(--lbx-soft);
+  }
+
+  & #mobile-nav .nav-account .subnav a:active {
+    background: var(--lbx-s2);
+    color: var(--lbx-text);
+  }
+
+  /* The sections: big touch rows with line icons. */
+  & #mobile-nav .navitem:not(.nav-account) > a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 4px;
+    font: 600 16px var(--lbx-font);
+    color: var(--lbx-soft);
+    border-bottom: 1px solid var(--lbx-line);
+  }
+
+  & #mobile-nav .navitem:not(.nav-account):last-child > a {
+    border-bottom: 0;
+  }
+
+  & #mobile-nav .navitem.selected > a,
+  & #mobile-nav .navitem.selected > a .label {
+    color: var(--lbx-accent);
+  }
+
+  & #mobile-nav .navitem:not(.nav-account) > a .icon {
+    position: static;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    background: var(--lbx-muted);
+    -webkit-mask: var(--lbx-menu-icon) center / contain no-repeat;
+    mask: var(--lbx-menu-icon) center / contain no-repeat;
+  }
+
+  & #mobile-nav .navitem.selected > a .icon {
+    background: var(--lbx-accent);
+  }
+
+  /* Atividade: the desktop's two people. */
+  & #mobile-nav .main-nav-activity {
+    --lbx-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3.6'/%3E%3Cpath d='M2.5 20c0-3.6 2.9-6.2 6.5-6.2s6.5 2.6 6.5 6.2'/%3E%3Cpath d='M15.5 4.6a3.6 3.6 0 0 1 0 6.8'/%3E%3Cpath d='M18 14.2c2.2.7 3.5 2.9 3.5 5.8'/%3E%3C/svg%3E");
+  }
+
+  /* Filmes: a strip of film. */
+  & #mobile-nav .main-nav-films {
+    --lbx-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='3'/%3E%3Cpath d='M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4'/%3E%3C/svg%3E");
+  }
+
+  /* Listas: stacked rows. */
+  & #mobile-nav .main-nav-lists {
+    --lbx-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M9 6h11M9 12h11M9 18h11'/%3E%3Ccircle cx='4.5' cy='6' r='1.2' fill='black'/%3E%3Ccircle cx='4.5' cy='12' r='1.2' fill='black'/%3E%3Ccircle cx='4.5' cy='18' r='1.2' fill='black'/%3E%3C/svg%3E");
+  }
+
+  /* Membros: one person. */
+  & #mobile-nav .main-nav-people {
+    --lbx-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 3.6-7 8-7s8 3 8 7'/%3E%3C/svg%3E");
+  }
+
+  /* Jornal: an open page. */
+  & #mobile-nav .main-nav-journal {
+    --lbx-menu-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h12a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z'/%3E%3Cpath d='M18 8h2v10a2 2 0 0 1-2 2M8 8h6M8 12h6M8 16h4'/%3E%3C/svg%3E");
+  }
+
   /* The sign-in and sign-up screens (standalone flow), in the Quackify look. */
   & .standalone-flow-panel {
     background: var(--lbx-bg);
