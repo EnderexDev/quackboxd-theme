@@ -20,7 +20,7 @@
   const TEXT = {
     pt: {
       none: "Nenhum filme encontrado",
-      failed: "A busca não respondeu. Tenta de novo.",
+      failed: "A busca não respondeu ({cause}). Tenta de novo.",
       all: "Ver todos os resultados",
       where: "Onde ver em Portugal",
       nowhere: "Não está em streaming em Portugal.",
@@ -32,7 +32,7 @@
     },
     en: {
       none: "No films found",
-      failed: "Search did not answer. Try again.",
+      failed: "Search did not answer ({cause}). Try again.",
       all: "See all results",
       where: "Where to watch in Portugal",
       nowhere: "Not streaming in Portugal.",
@@ -276,7 +276,7 @@
     box.classList.toggle("lbx-ls-empty", !films.length);
     box.classList.toggle("lbx-ls-stale", stale);
     if (!films.length) {
-      list.append(el("div", "lbx-ls-none", t(failed ? "failed" : "none")));
+      list.append(el("div", "lbx-ls-none", failed ? t("failed").replace("{cause}", failed) : t("none")));
       detail.textContent = "";
     }
     films.forEach((film, i) => {
@@ -421,7 +421,15 @@
     });
   }
 
-  async function run(q) {
+  // Why a search failed, short, shown after the message so a screenshot says it: the HTTP status,
+  // "rede" when no answer came, "json" when the answer was not the autocomplete's.
+  function failCause(e) {
+    const status = /^autocomplete-(\d+)$/.exec((e && e.message) || "");
+    if (status) return status[1];
+    return e && e.name === "SyntaxError" ? "json" : "rede";
+  }
+
+  async function run(q, retried) {
     const mySeq = ++seq;
     if (abort) abort.abort();
     abort = new AbortController();
@@ -431,9 +439,16 @@
       found = await searchFilms(q, abort.signal);
     } catch (e) {
       if (e && e.name === "AbortError") return;
+      console.warn("[Quackboxd] search failed", q, e && e.message);
+      // One retry after a moment (a passing network drop or a burst limit) before saying so.
+      if (!retried) {
+        await new Promise((r) => setTimeout(r, 800));
+        if (mySeq === seq && active() && input.value.trim() === q) run(q, true);
+        return;
+      }
       // Offline, 429, 5xx or a bad answer: said as such, never as "no films found".
       found = [];
-      error = true;
+      error = failCause(e);
     }
     if (mySeq !== seq || !active() || input.value.trim() !== q) return;
     films = found;
