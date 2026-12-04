@@ -28,6 +28,7 @@
       credit: "Dados: JustWatch",
       min: "min",
       label: "Resultados da busca",
+      keyHint: "Sinopse em português: adicionar a chave do TMDB",
     },
     en: {
       none: "No films found",
@@ -39,6 +40,7 @@
       credit: "Data: JustWatch",
       min: "min",
       label: "Search results",
+      keyHint: "Add a TMDB key for synopses in Portuguese",
     },
   };
 
@@ -370,6 +372,12 @@
       body.classList.remove("lbx-ls-loading");
       body.textContent = "";
       body.append(el("p", "lbx-ls-synopsis", d.overview || t("noSynopsis")));
+      // The app without a TMDB key: the link opens its key dialog (MainActivity.askTmdbKey).
+      if (APP && d.keyHint) {
+        const hint = el("a", "lbx-ls-keyhint", t("keyHint"));
+        hint.href = "/__quackboxd/tmdb-key";
+        body.append(hint);
+      }
       if (!d.found) return;
       const where = el("div", "lbx-ls-where");
       where.append(el("span", "lbx-ls-label", t("where")));
