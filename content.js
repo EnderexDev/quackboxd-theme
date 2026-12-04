@@ -682,7 +682,56 @@ const PT = {
   "Search:": "Buscar:", [`Letterboxd ${String.fromCharCode(8212)} Your life in film`]: "Letterboxd: tua vida no cinema",
   // Release notes (Letterboxd's own words; festival and event names stay)
   "Re-release with exclusive footage": "Relançamento com cenas exclusivas", "re-release": "relançamento",
-  "Re-release": "Relançamento",
+  "Re-release": "Relançamento", "Re-Release": "Relançamento",
+  // Signed out: the home page's hero, feature cards and mid-page pitch
+  "Track films you’ve watched.": "Registre os filmes que tu viu.",
+  "Save those you want to see.": "Guarde os que tu quer ver.",
+  "Tell your friends what’s good.": "Conte aos amigos o que vale a pena.",
+  // "Get started <long dash> it<left quote>s free!" (chars 8212 and 8216)
+  [`Get started ${String.fromCharCode(8212)} it${String.fromCharCode(8216)}s free!`]: "Comece agora, é grátis!",
+  "Social film diary and discovery.": "Teu diário de cinema, com amigos e descobertas.",
+  "Also available on": "Também disponível para",
+  "Letterboxd lets you…": "Com o Letterboxd, tu pode…",
+  "Keep track of every film you’ve ever watched (or just start from the day you join)":
+    "Registrar cada filme que tu já viu (ou começar a partir do dia em que entrar)",
+  "Show some love for your favorite films, lists and reviews with a “like”":
+    "Mostrar teu carinho pelos filmes, listas e críticas favoritos com uma “curtida”",
+  "Write and share reviews, and follow friends and other members to read theirs":
+    "Escrever e compartilhar críticas, e seguir amigos e outros membros para ler as deles",
+  "Rate each film on a five-star scale (with halves) to record and share your reaction":
+    "Dar a cada filme uma nota de cinco estrelas (com meias) para registrar e compartilhar tua reação",
+  "Keep a diary of your film watching (and upgrade to": "Manter um diário do que tu assiste (e assinar o",
+  "for comprehensive stats)": "para ter estatísticas completas)",
+  "Compile and share lists of films on any topic and keep a watchlist of films to see":
+    "Montar e compartilhar listas de filmes sobre qualquer tema e manter uma watchlist do que tu quer ver",
+  "Write and share reviews. Compile your own lists. Share your life in film.":
+    `Escreva críticas. Monte tuas listas. Compartilhe tua vida no${String.fromCharCode(160)}cinema.`,
+  "Below are some popular reviews and lists from this week.": "Abaixo, algumas críticas e listas populares da semana.",
+  // Signed out: the sign-in page, its iframe flow and the join modal
+  "Sign in to Letterboxd": "Entrar no Letterboxd", "New to Letterboxd?": "Novo no Letterboxd?",
+  "Create an account": "Criar uma conta", "Remember me": "Lembrar de mim", "Reset password": "Redefinir senha",
+  "Reset your password or retrieve a forgotten username": "Redefina tua senha ou recupere o nome de usuário",
+  "We’ve opened a new browser window for you to sign in.": "Abrimos uma nova janela do navegador para tu entrar.",
+  "No window?": "A janela não abriu?", "Open window and continue": "Abrir a janela e continuar",
+  "We do not support POST requests in the iframe auth flow. Try again with a GET request.":
+    "O login dentro de um iframe não aceita requisições POST. Tente de novo com uma requisição GET.",
+  "Join Letterboxd": "Entre no Letterboxd", "Already have a Letterboxd account?": "Já tem conta no Letterboxd?",
+  "Create Account": "Criar conta", "Privacy Notice": "Aviso de privacidade",
+  "I’m at least 16 years old and accept the": "Tenho pelo menos 16 anos e aceito os",
+  "Send me Letterboxd newsletters, including movie news and exclusive ticket offers from our partners.":
+    "Quero receber as newsletters do Letterboxd, com notícias de cinema e ofertas exclusivas de ingressos dos nossos parceiros.",
+  "We won’t share your contact details with our partners for their own marketing without your consent. Unsubscribe at any time via the link in each email or in Settings.":
+    "Não passamos teus contatos aos parceiros para o marketing deles sem teu consentimento. Tu pode sair quando quiser pelo link em cada e-mail ou nas Configurações.",
+  "explains how we use your information.": "explica como usamos tuas informações.",
+  // Signed out: a film page, /films/, /lists/ and the Journal
+  "Sign in to log, rate or review": "Entre para registrar, avaliar ou criticar",
+  "No likes yet": "Nenhuma curtida ainda",
+  "Help keep Letterboxd up to date. Find out how to": "Ajude a manter o Letterboxd em dia. Veja como",
+  "add or edit a film": "adicionar ou editar um filme", "Start your own list": "Crie tua própria lista",
+  "Toggle Sections Menu": "Mostrar menu de seções", "Toggle Call Sheet Archive Menu": "Mostrar arquivo do Call Sheet",
+  Masthead: "Expediente", "RSS Feed": "Feed RSS",
+  "is Letterboxd’s online magazine. Our mission is to get more films, big and small, onto your watchlists, spotlight the best writing from our community, and bring you news from our crew behind the scenes. Along the way, we dig deeper into the movies we’re obsessed with, meet the people who make them, and explore the culture that surrounds them. We welcome":
+    "é a revista online do Letterboxd. Nossa missão é pôr mais filmes, grandes e pequenos, nas tuas watchlists, destacar os melhores textos da nossa comunidade e trazer as novidades da nossa equipe dos bastidores. No caminho, a gente mergulha nos filmes que nos obcecam, conhece quem os faz e explora a cultura em volta deles. Aceitamos",
 };
 
 // Short words that only mean an interface string inside one part of the page, and pieces of a
@@ -942,6 +991,27 @@ const PT_SCOPED = [
   }],
   ["#frm-poster-mode", { Any: "Qualquer", No: "Nenhum" }],
   ["#frm-comment-policy", { Anyone: "Qualquer um", "Friends (people you follow)": "Amigos (quem tu segue)", You: "Só tu" }],
+  // Signed out. The header's sign-in row ("Remember< me>", "Forgotten< username or password>?"),
+  // the /sign-in/ page and the join modal.
+  ["#signin, .signin-form, .register-form, [class*=standalone-flow]", {
+    Username: "Usuário", Password: "Senha", "Email address": "E-mail", Remember: "Lembrar", me: "de mim",
+    Forgotten: "Esqueceu", "username or password": "o usuário ou a senha",
+  }],
+  [".consent-note, [class*=standalone-flow]", { Our: "O nosso" }],
+  // "Below are some popular reviews and lists from this week. <Sign up> to create your own."
+  [".popular-content", { "Sign up": "Cadastre-se", "to create your own.": "para criar as tuas." }],
+  // "Also available on <iOS, Apple TV>< and ><Android>" (the "and" is for screen readers)
+  [".platforms", { and: "e" }],
+  // The counts under the hero's posters (icons with hidden labels)
+  [".poster-meta", { "Views:": "Visualizações:", "Likes:": "Curtidas:" }],
+  // A submit button's own text is its value attribute.
+  ["input[type=submit], input[type=button]", {
+    Search: "Buscar", "Sign up": "Criar conta", Submit: "Enviar", "Save Changes": "Salvar alterações",
+  }],
+  // The eye button of a film he watched reads "Remove" while hovered.
+  ["[data-component-class=WatchLink]", { Remove: "Remover" }],
+  [".searchgroup", { Submit: "Enviar" }],
+  [".mini-colophon", { pitches: "propostas de pauta" }],
 ];
 // Only text whose trimmed form is a key of some scope pays for the closest() calls.
 const SCOPED_KEYS = new Set(PT_SCOPED.flatMap(([, dict]) => Object.keys(dict)));
@@ -1038,7 +1108,7 @@ const PT_PATTERNS = [
   [/^([\d.,]+[KM]?)\s+films?$/, count("filme", "filmes")],
   [/^([\d.,]+[KM]?)\s+reviews?$/, count("crítica", "críticas")],
   [/^([\d.,]+[KM]?)\s+lists?$/, count("lista", "listas")],
-  [/^(\d+) out of 5$/, "$1 de 5"],
+  [/^(\d+(?:\.\d+)?) out of 5$/, (m, n) => `${num(n)} de 5`],
   [/^of ([\d,.]+)$/, "de $1"],
   [/^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})$/, (m, d, mo, y) => `${d} ${MONTHS[mo]} ${y}`],
   [/^(January|February|March|April|May|June|July|August|September|October|November|December), (\d{4})$/,
@@ -1050,6 +1120,7 @@ const PT_PATTERNS = [
       week: ["semana", "semanas"], month: ["mês", "meses"], year: ["ano", "anos"] }[unit];
     return `há ${one ? "1" : n} ${pt[one || n === "1" ? 0 : 1]}`;
   }],
+  [/^№ (\d+) in the Letterboxd Top (\d+)$/, "№ $1 no Top $2 do Letterboxd"],
   [/^Star of (\d+) films?, including$/, (m, n) => `Atuou em ${n} ${n === "1" ? "filme" : "filmes"}, entre eles`],
 ];
 // A label in front of text a person or the catalogue wrote (alternative titles, a search query,
@@ -1097,7 +1168,13 @@ const PT_SKIP =
 const PT_INSIDE_SKIP = `${GENRE_LINK}, #has-cast-overflow, .sourcecategory, .collapsible-text .reveal, ` +
   ".js-spoiler-container, .js-spoiler-container > *, .show-for-owner > .review.-boxed *, " +
   // Two settings selects whose options are Letterboxd's words (the value sent stays English).
-  "#frm-poster-mode > option, #frm-comment-policy > option";
+  "#frm-poster-mode > option, #frm-comment-policy > option, " +
+  // The signed-out home page's hero (Letterboxd's pitch, set as a big headline).
+  ".homepage-welcome > .headline-1, " +
+  // The film page's themes tab ends its list of themes with "Show All…".
+  ".text-sluglist > a.text-slug[href$='/themes/'], " +
+  // The home page's news teaser ends its blurb with a "Read more" link to the story.
+  ".content-teaser .body-text a.more";
 const translated = new Map(); // text node -> its English original, to undo when switched off
 
 function inScope(parent, scope) {
@@ -1198,7 +1275,9 @@ function ownerHeading(node, owner) {
   name.before(text);
 }
 
-const SUMMARY = ".activity-summary, .attribution-detail";
+// The settings page's pronoun example ("Example use: <name> added <Pride> to <his> watchlist") is
+// built the same way, with the pronoun in its own span that the select rewrites.
+const SUMMARY = ".activity-summary, .attribution-detail, .notes:has(> #pronoun-name)";
 function translateNode(node) {
   const parent = node.parentElement;
   if (!parent) return;
@@ -1215,7 +1294,9 @@ function translateNode(node) {
   // translated there (the name sits in .displayname, which is skipped).
   // The film panel's "Logged" links to his own entry (/user/film/slug/) but shows no title.
   // A time inside a comment's permalink is never a title either.
+  // A reviewer's avatar on the film page links to the review; its "Reviewed by <name>" is a label.
   if (inTitleLink(parent) && !(parent.matches("a.context") && node.nodeValue.trim() === "Review by") &&
+    !parent.matches(".watchedstate-avatar > .review") &&
     !parent.closest(".actions-panel, time")) return;
   setText(node, to);
 }
@@ -1259,13 +1340,15 @@ function translateSummary(p) {
     if (!text) continue;
     const el = node.parentElement;
     // Names, titles and ratings stay as they are.
-    if (el.closest("a.name, a.owner, .rating, .displayname") || el.matches("strong.name")) continue;
+    if (el.closest("a.name, a.owner, a.person, .rating, .displayname") || el.matches("strong.name")) continue;
     const target = el.closest("a.target");
     if (target && !el.closest(".context")) continue;
     const secondary = el.closest("a.secondary");
     if (secondary) {
       // "his watchlist" -> "watchlist" (the "to" in front became "à"); a list's name stays.
       if (/^(his|her|their|your|my) watchlist$/i.test(text)) setText(node, raw.replace(text, "watchlist"));
+      // The pronoun example: "à <his> watchlist" reads "à watchlist" whatever the pronoun.
+      else if (el.id === "pronoun-possessive") setText(node, "");
       continue;
     }
     let to = null;
@@ -1309,7 +1392,10 @@ function translateSummary(p) {
 
 // ---------- Attributes: tooltips, screen-reader labels, placeholders, image descriptions ----------
 const ATTRS = ["title", "data-original-title", "aria-label", "placeholder", "alt"];
-const ATTR_SELECTOR = ATTRS.map((a) => `[${a}]`).join(", ");
+// A submit button shows its value attribute as its text. Only one with no name: a named one
+// sends its value with the form.
+const BUTTON_VALUE = "input[type=submit][value]:not([name]), input[type=button][value]:not([name])";
+const ATTR_SELECTOR = ATTRS.map((a) => `[${a}]`).join(", ") + ", " + BUTTON_VALUE;
 // The header's search boxes and Activity tooltip are set by addHeaderLinks; our own nodes are
 // already Portuguese.
 const ATTR_SKIP = "script, style, .js-review-body, .lbx-stream, .lbx-none, [data-lbx-placeholder], [data-lbx-title]";
@@ -1330,6 +1416,7 @@ function holdsName(el) {
 }
 
 function translateAttr(el, name) {
+  if (name === "value" && !el.matches(BUTTON_VALUE)) return;
   const value = el.getAttribute(name);
   if (!value || value.length > 200) return;
   // A data-html tooltip writes its no-break spaces as the "&nbsp;" entity.
@@ -1343,6 +1430,7 @@ function translateAttr(el, name) {
 
 function translateAttrs(el) {
   for (const name of ATTRS) if (el.hasAttribute(name)) translateAttr(el, name);
+  if (el.matches(BUTTON_VALUE)) translateAttr(el, "value");
 }
 
 function translateTree(rootNode) {
