@@ -1,0 +1,362 @@
+/* Quackboxd live search: the dropdown under the header's search field (search.js).
+   Gone with the popup's switch and on Letterboxd's mobile layout, except in the Android app
+   (html.lbx-app), whose mobile.css turns the dropdown into a full-width sheet. The --lbx-*
+   variables come from theme.css. */
+
+.lbx-ls {
+  display: none;
+}
+
+html:not(.lbx-off):is(:not(.mobile), .lbx-app) {
+  & .lbx-ls {
+    position: fixed;
+    z-index: 1100;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 248px;
+    /* search.js caps the width and height to the window (vw and vh are off under zoom). */
+    width: 620px;
+    max-height: 560px;
+    overflow: hidden;
+    background: var(--lbx-glass-strong);
+    -webkit-backdrop-filter: var(--lbx-blur);
+    backdrop-filter: var(--lbx-blur);
+    border: 1px solid var(--lbx-line);
+    border-radius: var(--lbx-r-lg);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.3);
+    font-family: var(--lbx-font);
+    color: var(--lbx-soft);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-6px) scale(0.985);
+    transform-origin: top right;
+    transition: opacity 180ms var(--lbx-ease), transform 220ms var(--lbx-ease), visibility 0s linear 220ms;
+  }
+
+  & .lbx-ls.lbx-ls-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition: opacity 180ms var(--lbx-ease), transform 220ms var(--lbx-ease), visibility 0s;
+  }
+
+  & .lbx-ls.lbx-ls-empty {
+    grid-template-columns: minmax(0, 1fr);
+    width: 360px;
+  }
+
+  & .lbx-ls.lbx-ls-empty .lbx-ls-detail {
+    display: none;
+  }
+
+  & .lbx-ls,
+  & .lbx-ls * {
+    box-sizing: border-box;
+  }
+
+  & .lbx-ls a {
+    text-decoration: none;
+  }
+
+  /* The grid row grows with its content, so each column takes the box's cap (set inline by
+     search.js) and scrolls inside it instead of being cut. */
+  & .lbx-ls-list,
+  & .lbx-ls-detail {
+    max-height: inherit;
+  }
+
+  /* Results: one row per film, the poster thumb, the title and its year and director. */
+  & .lbx-ls-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+    min-width: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  & .lbx-ls-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 6px 10px 6px 6px;
+    border-radius: var(--lbx-r-md);
+    color: var(--lbx-text);
+    transition: background 140ms var(--lbx-ease);
+  }
+
+  & .lbx-ls-row.lbx-ls-active {
+    background: var(--lbx-s2);
+  }
+
+  & .lbx-ls-row.lbx-ls-chosen {
+    background: var(--lbx-s3);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  }
+
+  & .lbx-ls-thumb,
+  & .lbx-ls-poster {
+    position: relative;
+    flex: none;
+    overflow: hidden;
+    background: var(--lbx-s2);
+    box-shadow: inset 0 0 0 1px var(--lbx-line);
+  }
+
+  & .lbx-ls-thumb {
+    width: 32px;
+    height: 48px;
+    border-radius: 6px;
+  }
+
+  & .lbx-ls-thumb img,
+  & .lbx-ls-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 200ms var(--lbx-ease);
+  }
+
+  & .lbx-ls-loaded img {
+    opacity: 1;
+  }
+
+  & .lbx-ls-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  & .lbx-ls-title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--lbx-text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  & .lbx-ls-meta {
+    font-size: 12px;
+    line-height: 1.3;
+    color: var(--lbx-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  & .lbx-ls-none {
+    padding: 18px 14px;
+    font-size: 13px;
+    color: var(--lbx-muted);
+  }
+
+  /* The way to Letterboxd's full search page, the same thing Enter does. */
+  & .lbx-ls-all {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 4px;
+    padding: 10px 10px 10px 12px;
+    border-top: 1px solid var(--lbx-line);
+    font-size: 12.5px;
+    color: var(--lbx-muted);
+    transition: color 140ms var(--lbx-ease);
+  }
+
+  & .lbx-ls-all:hover {
+    color: var(--lbx-text);
+  }
+
+  & .lbx-ls-all kbd {
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: var(--lbx-s2);
+    border: 1px solid var(--lbx-line);
+    font: 11px var(--lbx-font);
+    color: var(--lbx-muted);
+  }
+
+  /* While new results load, the old ones fade and take no clicks. */
+  & .lbx-ls-stale .lbx-ls-row,
+  & .lbx-ls-stale .lbx-ls-detail {
+    opacity: 0.45;
+    pointer-events: none;
+    transition: opacity 160ms var(--lbx-ease);
+  }
+
+  & .lbx-ls-logo-text {
+    display: grid;
+    place-items: center;
+    background: var(--lbx-s3);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--lbx-text);
+  }
+
+  & .lbx-ls-picking .lbx-ls-all kbd {
+    visibility: hidden;
+  }
+
+  /* Detail of the highlighted film: poster and facts, synopsis, services in Portugal. */
+  & .lbx-ls-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: 16px;
+    border-left: 1px solid var(--lbx-line);
+    background: rgba(255, 255, 255, 0.025);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    animation: lbx-ls-in 220ms var(--lbx-ease);
+  }
+
+  & .lbx-ls-head {
+    display: flex;
+    gap: 12px;
+    color: var(--lbx-text);
+  }
+
+  & .lbx-ls-poster {
+    width: 76px;
+    height: 114px;
+    border-radius: var(--lbx-r-sm);
+  }
+
+  & .lbx-ls-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    padding-top: 2px;
+  }
+
+  & .lbx-ls-dtitle {
+    font: 600 15px/1.25 var(--lbx-font-display);
+    color: var(--lbx-text);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  & .lbx-ls-head:hover .lbx-ls-dtitle {
+    color: var(--lbx-accent);
+  }
+
+  & .lbx-ls-orig {
+    font-size: 12px;
+    font-style: italic;
+    color: var(--lbx-muted);
+  }
+
+  & .lbx-ls-facts,
+  & .lbx-ls-dir {
+    font-size: 12px;
+    color: var(--lbx-muted);
+  }
+
+  & .lbx-ls-dir {
+    color: var(--lbx-soft);
+  }
+
+  & .lbx-ls-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  & .lbx-ls-synopsis {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--lbx-soft);
+    display: -webkit-box;
+    -webkit-line-clamp: 8;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* While the worker answers: three soft lines in place of the synopsis. */
+  & .lbx-ls-loading .lbx-ls-synopsis {
+    height: 58px;
+    border-radius: 6px;
+    background:
+      linear-gradient(var(--lbx-s2) 0 0) 0 0 / 100% 12px no-repeat,
+      linear-gradient(var(--lbx-s2) 0 0) 0 23px / 92% 12px no-repeat,
+      linear-gradient(var(--lbx-s2) 0 0) 0 46px / 60% 12px no-repeat;
+    animation: lbx-ls-pulse 1.2s ease-in-out infinite;
+  }
+
+  & .lbx-ls-where {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  & .lbx-ls-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--lbx-muted);
+  }
+
+  & .lbx-ls-nowhere {
+    font-size: 12.5px;
+    color: var(--lbx-muted);
+  }
+
+  & .lbx-ls-logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  & .lbx-ls-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--lbx-line);
+  }
+
+  & .lbx-ls-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* His own services come first and carry the accent ring. */
+  & .lbx-ls-logo.lbx-ls-mine {
+    box-shadow: 0 0 0 2px var(--lbx-bg), 0 0 0 3.5px var(--lbx-accent);
+  }
+
+  & .lbx-ls-credit {
+    font-size: 10.5px;
+    color: var(--lbx-faint);
+  }
+
+  & .lbx-ls-credit:hover {
+    color: var(--lbx-muted);
+  }
+}
+
+@keyframes lbx-ls-in {
+  from {
+    opacity: 0.4;
+  }
+}
+
+@keyframes lbx-ls-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}

@@ -469,6 +469,9 @@ const PT = {
   "Directed by": "Dirigido por", Watch: "Assistir", Watched: "Visto", Like: "Curtir",
   Liked: "Curtido", Rate: "Avaliar", Rated: "Avaliado", "Review or log…": "Criticar ou registrar…",
   "Add to lists…": "Adicionar a listas…", Share: "Compartilhar", "Your activity": "Tua atividade",
+  // A poster's dots menu
+  "Review or log film…": "Criticar ou registrar…", "Add to watchlist": "Adicionar à watchlist",
+  "Remove from watchlist": "Tirar da watchlist", "Show in lists": "Ver em listas",
   "Reviews from friends": "Críticas dos amigos", "Activity from friends": "Atividade dos amigos",
   "Mentioned by": "Mencionado por", Studios: "Estúdios", Country: "País", Countries: "Países",
   Language: "Idioma", "Primary Language": "Idioma original", "Spoken Languages": "Idiomas falados",
@@ -534,7 +537,7 @@ const PT_SCOPED = [
   }],
   [".all-link, .section-heading a", { All: "Tudo" }],
   [".js-film-availability-link", { All: "Todos os", services: "serviços" }],
-  ["[data-component-class=MemberActivity]", { Show: "Mostrar", your: "tua", activity: "atividade" }],
+  ["[data-component-class=MemberActivity], .popmenu", { Show: "Mostrar", your: "tua", activity: "atividade" }],
   ["a[href='/pro/']", { Go: "Seja", "to change images": "para trocar imagens", "to customize": "para personalizar", "this list": "esta lista" }],
   ["a.context", { "Review by": "Crítica de" }],
   [".crewrole", {
