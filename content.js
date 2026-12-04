@@ -474,6 +474,18 @@ const PT = {
   // A poster's dots menu
   "Review or log film…": "Criticar ou registrar…", "Add to watchlist": "Adicionar à watchlist",
   "Remove from watchlist": "Tirar da watchlist", "Show in lists": "Ver em listas",
+  // Its other states, from Letterboxd's own menu code (a film already logged, a draft, a
+  // private note, a poster inside one of his lists, a Patron's image picker)
+  "Review or log film again…": "Criticar ou registrar de novo…", "Log film again…": "Registrar de novo…",
+  "Review or log again…": "Criticar ou registrar de novo…", "Log again…": "Registrar de novo…",
+  "Log again": "Registrar de novo", "Edit draft entry…": "Editar rascunho…",
+  "Edit review…": "Editar crítica…", "Add a review…": "Adicionar crítica…",
+  "Show draft entries": "Ver rascunhos", "Checking for draft entries…": "Procurando rascunhos…",
+  "Checking for previous log entries…": "Procurando registros anteriores…",
+  "Checking for private note…": "Procurando nota privada…", "Edit private note…": "Editar nota privada…",
+  "Add private note…": "Adicionar nota privada…", "Remove from this list": "Tirar desta lista",
+  "Change poster…": "Trocar pôster…", "Change backdrop…": "Trocar fundo…",
+  "Backstage analytics": "Estatísticas do Backstage",
   "Reviews from friends": "Críticas dos amigos", "Activity from friends": "Atividade dos amigos",
   "Mentioned by": "Mencionado por", Studios: "Estúdios", Country: "País", Countries: "Países",
   Language: "Idioma", "Primary Language": "Idioma original", "Spoken Languages": "Idiomas falados",
@@ -522,6 +534,155 @@ const PT = {
   "Terms of use": "Termos de uso", "Film data": "Dados dos filmes",
   "© Letterboxd Limited. Made by": "© Letterboxd Limited. Feito por",
   "in Aotearoa New Zealand.": "em Aotearoa, Nova Zelândia.",
+  // Profile
+  "Favorite films": "Filmes favoritos", "Don’t forget to select your": "Não esquece de escolher teus",
+  "Recent likes": "Curtidas recentes", "Recent lists": "Listas recentes", "This year": "Este ano",
+  "Copy profile link": "Copiar link do perfil", "Show QR code": "Mostrar QR code",
+  "Gift an upgrade": "Presentear com upgrade", "Add to Close Friends": "Adicionar aos Amigos Próximos",
+  "Remove from Close Friends": "Remover dos Amigos Próximos",
+  "Allow member to see content you": "Permitir que o membro veja o conteúdo que tu",
+  "share with this select group": "compartilha com este grupo seleto",
+  "Block this member": "Bloquear este membro", "This member is blocked": "Este membro está bloqueado",
+  "Report this member": "Denunciar este membro", Blocked: "Bloqueado",
+  // Profile tabs: diary, reviews, watchlist, lists, tags, network, stats
+  "Previous Year": "Ano anterior", "Next Year": "Próximo ano",
+  "No reviews yet": "Nenhuma crítica ainda", "Add one?": "Quer escrever uma?",
+  "No titles yet": "Nenhum título ainda", "Export watchlist": "Exportar watchlist",
+  "Clear watchlist": "Limpar watchlist", "No lists yet": "Nenhuma lista ainda",
+  // The watchlist's "How to add" box, split around an icon and a link
+  "Add titles you want to see to your watchlist from the": "Adicione à tua watchlist os títulos que tu quer ver pelo",
+  "icon on each title poster, or click the Watchlist icon in the actions panel on a title or review page. Use the button above to import titles to your watchlist using our":
+    "de cada pôster, ou clique no ícone Watchlist no painel de ações de um título ou crítica. Use o botão acima para importar títulos para a tua watchlist no nosso",
+  "import format": "formato de importação",
+  ", up to a maximum of 1,900 titles per file.": ", com até 1.900 títulos por arquivo.",
+  "Search title…": "Buscar título…",
+  "No lists yet.": "Nenhuma lista ainda.", "Your Lists": "Tuas listas", "Shared with You": "Compartilhadas contigo",
+  "Hide cloned lists": "Ocultar listas clonadas", "List Tags": "Tags de listas",
+  "You Know": "Que tu conhece", "You have no followers.": "Tu ainda não tem seguidores.",
+  "You aren’t following anyone.": "Tu ainda não segue ninguém.",
+  "Stats are only available for Letterboxd Pro and Patron subscribers.":
+    "As estatísticas são só para assinantes do Letterboxd Pro e Patron.",
+  // Activity
+  "Load older activity": "Carregar atividade mais antiga", "End of recent activity": "Fim da atividade recente",
+  "Activity filters": "Filtros de atividade", "Include your activity": "Incluir tua atividade",
+  "Include incoming activity": "Incluir atividade recebida", "No recent activity": "Nenhuma atividade recente",
+  // Film page
+  Studio: "Estúdio", "This review may contain spoilers.": "Esta crítica pode conter spoilers.",
+  "I can handle the truth.": "Aguento a verdade.",
+  "There is no review for this diary entry.": "Este registro do diário não tem crítica.",
+  "Add a review?": "Escrever uma?",
+  "Edit entry or add review…": "Editar registro ou escrever crítica…",
+  "Activity from": "Atividade dos", "Your friends": "Teus amigos", Everyone: "Todos",
+  "Everyone’s Ratings": "Notas de todos", "Activity for film": "Atividade no filme", Fans: "Fãs",
+  "A fan is a member with this film as one of their four favorites.":
+    "Fã é quem tem este filme entre os quatro favoritos do perfil.",
+  Nanogenres: "Nanogêneros", "Browse all similar films": "Ver todos os filmes parecidos",
+  "Everyone who has watched": "Todos que viram", "Everyone who has rated": "Todos que avaliaram",
+  "Reviews of": "Críticas de", "Lists that include": "Listas com", "Likes for": "Curtidas de",
+  "Fans of": "Fãs de", "Similar films for": "Filmes parecidos com",
+  "Your friends’ activity": "Atividade dos teus amigos",
+  "Your friends’ activity by rating": "Atividade dos teus amigos por nota",
+  "Everyone’s activity": "Atividade de todos", "Your reviews": "Tuas críticas",
+  "Your liked reviews": "Críticas que tu curtiu", "Your friends’ reviews": "Críticas dos teus amigos",
+  "Everyone’s reviews": "Críticas de todos", "Your lists": "Tuas listas",
+  "Your liked lists": "Listas que tu curtiu", "Your friends’ lists": "Listas dos teus amigos",
+  "Lists shared with you": "Listas compartilhadas contigo", "Everyone’s lists": "Listas de todos",
+  "Your friends’ likes": "Curtidas dos teus amigos", "Everyone’s likes": "Curtidas de todos",
+  // A review and its comments
+  "Notify me": "Me avisar", "Block or Report": "Bloquear ou denunciar", "Review by": "Crítica de",
+  "liked these reviews": "curtiu estas críticas", "Comments": "Comentários",
+  "Report this review": "Denunciar esta crítica", "Report this comment": "Denunciar este comentário",
+  "Add film to lists…": "Adicionar filme a listas…", "Share this review": "Compartilhar esta crítica",
+  "Share this page": "Compartilhar esta página",
+  "Only people the author follows may reply.": "Só quem o autor segue pode responder.",
+  "The author has removed this comment.": "O autor removeu este comentário.",
+  "Show previous": "Mostrar anteriores", "Report this list": "Denunciar esta lista", "List by": "Lista de",
+  // A new list
+  "New List": "Nova lista", "Edit List": "Editar lista", "List details": "Detalhes da lista",
+  "Who can view": "Quem pode ver", "Ranked list": "Lista ranqueada",
+  "Show position for each film.": "Mostrar a posição de cada filme.", Description: "Descrição",
+  "Show supported HTML": "Mostrar o HTML aceito", "Add titles": "Adicionar títulos", Add: "Adicionar",
+  Import: "Importar", "Detail View": "Visão detalhada", "Poster View": "Visão de pôsteres",
+  "List entries": "Itens da lista", "Your list is empty": "Tua lista está vazia", "Add note": "Adicionar nota",
+  Name: "Nome", "Get started by": "Comece", "adding titles": "adicionando títulos",
+  "Only public lists appear on your profile for others": "Só as listas públicas aparecem no teu perfil para os outros",
+  "Find by name…": "Buscar por nome…", "List editor display mode": "Modo de exibição da lista",
+  "Import titles using our CSV format (or exports from IMDb)": "Importar títulos no nosso formato CSV (ou exportações do IMDb)",
+  // Members and lists
+  "Featured Members": "Membros em destaque", "Popular this week": "Populares da semana",
+  "View more": "Ver mais", "HQ Members": "Membros HQ", "You Follow": "Quem tu segue",
+  "Popular Members": "Membros populares", "Learn more about HQ": "Saiba mais sobre o HQ",
+  "Featured lists": "Listas em destaque",
+  "Our HQ tier is for studios, distributors, festivals, theaters, podcasts and film-related organizations. Follow the accounts below to receive their updates in your activity feed.":
+    "O HQ é para estúdios, distribuidoras, festivais, cinemas, podcasts e organizações ligadas ao cinema. Siga as contas abaixo para ver as novidades delas na tua atividade.",
+  [`Film lovers, critics and friends ${String.fromCharCode(8212)} find popular members.`]:
+    "Cinéfilos, críticos e amigos: encontre membros populares.",
+  // Search
+  "There were no matches for your search term.": "Nenhum resultado para a busca.",
+  // Journal
+  "Toggle Journal Navigation": "Mostrar navegação do Jornal", "All Sections": "Todas as seções",
+  "Latest Episode": "Último episódio", Archive: "Arquivo", Episodes: "Episódios",
+  Transcripts: "Transcrições", "Older articles": "Artigos mais antigos", "All articles": "Todos os artigos",
+  "Read more": "Ler mais", "Search Letterboxd Journal:": "Buscar no Jornal do Letterboxd:", "Search…": "Buscar…",
+  "Favorites from the Letterboxd archive.": "Favoritos do arquivo do Letterboxd.",
+  "Another look at films with lasting or growing cultural influence.":
+    "Um novo olhar sobre filmes de influência cultural duradoura ou crescente.",
+  "Conversations with people who make movies.": "Conversas com quem faz cinema.",
+  "Film news, previews, themes and trends.": "Notícias, prévias, temas e tendências do cinema.",
+  "Member interviews, data dives, official top lists and other cool stats.":
+    "Entrevistas com membros, mergulhos nos dados, listas oficiais e outras estatísticas.",
+  "Our spotlight on restorations, reissues and repertory screenings.":
+    "Nosso destaque para restaurações, relançamentos e sessões de repertório.",
+  "Taking you behind the scenes into the world of film.": "Os bastidores do mundo do cinema.",
+  "The inside word on Letterboxd features and upgrades.": "Novidades sobre recursos e atualizações do Letterboxd.",
+  "Our annual (and mid-year) look back at the films that resonated the most.":
+    "Nossa retrospectiva anual (e de meio de ano) dos filmes que mais marcaram.",
+  // The privacy banner on every page
+  "Allow optional third-party analytics?": "Permitir analytics opcionais de terceiros?",
+  "Your choice applies only to this browser. Advertising privacy choices are managed separately and do not remove ads for free members or visitors. You can change this anytime in":
+    "Tua escolha vale só para este navegador. As escolhas de privacidade de publicidade ficam à parte e não tiram os anúncios de membros gratuitos nem de visitantes. Tu pode mudar isso quando quiser em",
+  "Your Privacy Choices": "Tuas escolhas de privacidade", "Allow third-party analytics": "Permitir analytics de terceiros",
+  Reject: "Recusar", "Manage Preferences": "Gerenciar preferências",
+  // The log form and its film search
+  "Name of Film": "Nome do filme", "Or add": "Ou adicione",
+  "A moderator has locked spoilers for this review": "Um moderador marcou spoilers nesta crítica",
+  "Select your preferred": "Escolha teu", Reset: "Restaurar", "Follows you": "Te segue",
+  // The "remove ads" pitch (a modal), split around two links
+  "Upgrade to remove ads": "Assine para tirar os anúncios", "Learn more about Pro": "Saiba mais sobre o Pro",
+  "Letterboxd is an independent service created by a small team, and we rely mostly on the support of our members to maintain our site and apps. Please consider upgrading to a":
+    "O Letterboxd é um serviço independente, feito por uma equipe pequena, e se mantém principalmente com o apoio dos membros. Considere assinar uma",
+  "Pro account": "conta Pro",
+  [`${String.fromCharCode(8212)}for less than a couple bucks a month, you’ll get cool additional features like all-time and annual stats pages (`]:
+    ": por uns poucos dólares por mês, tu ganha recursos extras, como páginas de estatísticas do ano e de todos os tempos (",
+  "), the ability to select (and filter by) your favorite streaming services, and no ads!":
+    "), a escolha (e o filtro) dos teus serviços de streaming favoritos e nenhum anúncio!",
+  // 404
+  "Sorry, we can’t find the page you’ve requested.": "Desculpa, não achamos a página que tu pediu.",
+  "Perhaps you imagined it? Please": "Será que foi imaginação? Se o problema continuar,",
+  "us if the problem persists.": "com a gente.",
+  // Settings
+  "Primary Amazon Store:": "Loja Amazon principal:", "Secondary Amazon Store, if applicable:": "Loja Amazon secundária, se houver:",
+  "Primary Apple TV Store:": "Loja Apple TV principal:", "Secondary Apple TV Store, if applicable:": "Loja Apple TV secundária, se houver:",
+  // Attributes: tooltips (title, data-original-title), screen readers (aria-label), placeholders
+  "Show more": "Mostrar mais", Advertisement: "Publicidade", "Related News": "Notícias relacionadas",
+  "You watched this film": "Tu viu este filme", "You logged this film": "Tu registrou este filme",
+  "You liked this film": "Tu curtiu este filme", "Add this film to your watchlist": "Adicionar este filme à tua watchlist",
+  "Remove this film from your watchlist": "Tirar este filme da tua watchlist",
+  "Watch this film": "Marcar como visto", "Like this film": "Curtir este filme",
+  "Clear rating": "Limpar nota", "reset rating": "zerar nota", rating: "nota", "More...": "Mais…",
+  "Return to search": "Voltar à busca", "Search for film…": "Buscar filme…", "eg. netflix": "ex.: netflix",
+  "View on Amazon (affiliate link)": "Ver na Amazon (link de afiliado)",
+  "Purchases via this link earn us a commission": "Compras por este link rendem uma comissão ao Letterboxd",
+  "Clear input": "Limpar campo", "No rating": "Sem nota", "Edit Filters": "Editar filtros",
+  "Learn more": "Saiba mais", "Grid view": "Visão em grade", "List view": "Visão em lista",
+  "Read review": "Ler crítica", "Show reviews": "Ver críticas",
+  "A fan is a member with this film as one of their four favorites":
+    "Fã é quem tem este filme entre os quatro favoritos do perfil",
+  "Search reviews and lists": "Buscar nas críticas e listas", "Toggle member actions menu": "Ações do membro",
+  "Search:": "Buscar:", [`Letterboxd ${String.fromCharCode(8212)} Your life in film`]: "Letterboxd: tua vida no cinema",
+  // Release notes (Letterboxd's own words; festival and event names stay)
+  "Re-release with exclusive footage": "Relançamento com cenas exclusivas", "re-release": "relançamento",
+  "Re-release": "Relançamento",
 };
 
 // Short words that only mean an interface string inside one part of the page, and pieces of a
@@ -530,6 +691,8 @@ const PT = {
 const MONTHS = { Jan: "jan", Feb: "fev", Mar: "mar", Apr: "abr", May: "mai", Jun: "jun", Jul: "jul",
   Aug: "ago", Sep: "set", Oct: "out", Nov: "nov", Dec: "dez" };
 const onSettings = () => location.pathname.startsWith("/settings");
+const onJournal = () => location.pathname.startsWith("/journal");
+const GENRE_LINK = "a[href*='/genre/']";
 const PT_SCOPED = [
   ["#search-filter", {
     All: "Tudo", "Original Lists": "Listas originais", Stories: "Matérias",
@@ -539,7 +702,15 @@ const PT_SCOPED = [
   }],
   [".all-link, .section-heading a", { All: "Tudo" }],
   [".js-film-availability-link", { All: "Todos os", services: "serviços" }],
+  // "Show <name>’s activity" on someone else's page: four nodes around the name's span, read as
+  // "Atividade de <name>" (the pieces after the name go empty).
+  [(p) => Boolean(p.querySelector(":scope > .shortname-width-limit")), { Show: "Atividade de", "’s": "", activity: "" }],
   ["[data-component-class=MemberActivity], .popmenu", { Show: "Mostrar", your: "tua", activity: "atividade" }],
+  // The film panel joins two short labels in one row ("Log again / add review…").
+  [".actions-panel, .popmenu", {
+    "add review": "adicionar crítica", "edit review": "editar crítica", "edit draft": "editar rascunho",
+    drafts: "rascunhos", Logged: "Registrado",
+  }],
   ["a[href='/pro/']", { Go: "Seja", "to change images": "para trocar imagens", "to customize": "para personalizar", "this list": "esta lista" }],
   ["a.context", { "Review by": "Crítica de" }],
   [".crewrole", {
@@ -557,7 +728,9 @@ const PT_SCOPED = [
     Story: "Argumento", Songs: "Canções", Cinematographers: "Fotografia", Animation: "Animação",
     "Title Design": "Design de títulos",
   }],
-  ["a[href^='/films/genre/']", {
+  // A film page's genre links, and every film grid's genre menu (/films/genre/<g>/,
+  // /<user>/films/genre/<g>/, /films/popular/this/week/genre/<g>/, /<user>/diary/films/genre/<g>/).
+  [GENRE_LINK, {
     Action: "Ação", Adventure: "Aventura", Animation: "Animação", Comedy: "Comédia", Crime: "Crime",
     Documentary: "Documentário", Drama: "Drama", Family: "Família", Fantasy: "Fantasia",
     History: "História", Horror: "Terror", Music: "Música", Mystery: "Mistério", Romance: "Romance",
@@ -567,9 +740,103 @@ const PT_SCOPED = [
   [".release-table-title, .release-table .type, .js-release-tab-label, .smenu-menu, .smenu", {
     Premiere: "Estreia", Date: "Data", Added: "Adicionado em",
   }],
+  // A film grid's sort and filter menus (Letterboxd moves each ul.smenu-menu to the end of body).
+  [".smenu-menu, .smenu", {
+    "Release Date": "Data de lançamento", "Film Name": "Nome do filme", Shuffle: "Aleatório",
+    "When Added": "Quando adicionado", "When Rated": "Quando avaliado", "When Liked": "Quando curtido",
+    "Newest First": "Mais recentes primeiro", "Earliest First": "Mais antigos primeiro",
+    "Average Rating": "Nota média", "Your Rating": "Tua nota", "Highest First": "Maiores primeiro",
+    "Lowest First": "Menores primeiro", "Your Interests": "Teus interesses",
+    "Based on films you liked": "Com base nos filmes que tu curtiu",
+    "Related to films you liked": "Parecidos com os filmes que tu curtiu", "Film Length": "Duração",
+    "Shortest First": "Mais curtos primeiro", "Longest First": "Mais longos primeiro",
+    "Remove filters": "Limpar filtros", "Fade watched films": "Esmaecer filmes vistos",
+    "Show custom posters": "Mostrar pôsteres personalizados", "Account Filters": "Filtros da conta",
+    "Content Filters": "Filtros de conteúdo", "Hide documentaries": "Ocultar documentários",
+    "Hide unreleased titles": "Ocultar títulos não lançados",
+    ...Object.fromEntries(Object.entries({
+      "watched films": "filmes vistos", "liked films": "filmes curtidos", "rated films": "filmes avaliados",
+      "logged films": "filmes registrados", "rewatched films": "filmes revistos",
+      "reviewed films": "filmes criticados", "films in watchlist": "filmes na watchlist",
+      "films you own": "filmes que tu tem", "films with your custom posters": "filmes com teus pôsteres personalizados",
+      "films with your custom backdrops": "filmes com teus fundos personalizados",
+      "films with private notes": "filmes com notas privadas", "short films": "curtas-metragens",
+      "TV shows": "séries de TV", "obscure films": "filmes obscuros", "very obscure films": "filmes muito obscuros",
+      "hardcore films": "filmes hardcore", "softcore films": "filmes softcore",
+      "films with backdrop": "filmes com fundo", "Nanocrowd films": "filmes do Nanocrowd",
+    }).flatMap(([en, pt]) => [[`Show ${en}`, `Mostrar ${pt}`], [`Hide ${en}`, `Ocultar ${pt}`]])),
+    Services: "Serviços", "Any Favorite Service": "Qualquer serviço favorito", "Any genre": "Qualquer gênero",
+    "Any decade": "Qualquer década", "Any rating": "Qualquer nota", "No rating": "Sem nota",
+    "Rating (or range)": "Nota (ou intervalo)", "Drag to define range": "Arraste para definir o intervalo",
+    "Upgrade to a": "Assine uma conta", "Powered by JustWatch": "Fornecido por JustWatch",
+    // Letterboxd's sentence has two long dashes (char 8212), built here.
+    [["account to add your favorite services to this list", "including any service and country pair listed on JustWatch",
+      "and to enable one-click filtering by all your favorites."].join(String.fromCharCode(8212))]:
+      "para pôr teus serviços favoritos nesta lista (qualquer par de serviço e país do JustWatch) e filtrar por todos eles com um clique.",
+    // Sorts of the other grids (reviews, likes, lists, tags, members, a list's own order)
+    "When Reviewed": "Quando criticado", "When Updated": "Quando atualizada", "When Published": "Quando publicada",
+    "When Created": "Quando criada", "When Followed": "Quando seguiu", "When Joined": "Quando entrou",
+    Dates: "Datas", "Oldest First": "Mais antigas primeiro", "Your Diary Date": "Data no teu diário",
+    Owner: "Dono", "Review Activity": "Atividade das críticas", "Diary Count": "Quantidade no diário",
+    "Review Count": "Quantidade de críticas", "Review Rating": "Nota da crítica",
+    "Film Popularity with Friends": "Popularidade entre amigos", "Popularity with Friends": "Popularidade entre amigos",
+    Popularity: "Popularidade", "Member Popularity": "Popularidade do membro", "Member Name": "Nome do membro",
+    "List Name": "Nome da lista", "List Popularity": "Popularidade da lista", "Reverse Order": "Ordem inversa",
+    Frequency: "Frequência", "Tag Name": "Nome da tag", "Last Story": "Última matéria",
+    "Organization Type": "Tipo de organização", Name: "Nome",
+    // Filters of /films/, /lists/ and /members/hq/
+    "Any year": "Qualquer ano", Upcoming: "Em breve", "All Time": "De todos os tempos", "This Year": "Este ano",
+    "This Month": "Este mês", "This Week": "Esta semana", "Most Anticipated": "Mais aguardados",
+    "Opening Soon (US)": "Estreias em breve (EUA)", "Film Name (A–Z)": "Nome do filme (A a Z)",
+    Collections: "Coleções", All: "Tudo", Show: "Mostrar", Public: "Públicas", Private: "Privadas",
+    "Shared with Anyone": "Compartilhadas com qualquer um", "Shared with Friends": "Compartilhadas com amigos",
+    "Club/Society": "Clube/Sociedade", Educator: "Educação", Exhibitor: "Exibidor",
+    "Film/Filmmaker": "Filme/Cineasta", "Genre/Specialty": "Gênero/Especialidade",
+    "Industry/Association": "Indústria/Associação", "Media/Publisher": "Mídia/Editora",
+    "Platform/Product": "Plataforma/Produto", Streamer: "Streaming", "Studio/Distributor": "Estúdio/Distribuidora",
+  }],
+  [".grid-toggle, .smenu-menu, .smenu, [class*=toggle]", { Small: "Pequeno", Large: "Grande" }],
+  // Split sentences: every piece is translated in place, in Letterboxd's order.
+  ["#favourites a", { "favorite films": "filmes favoritos" }],
+  [".replace-if-you", { "You want": "Tu quer", "You haven’t": "Tu não", You: "Tu" }],
+  ["h1, .replace-if-you", { "to see": "ver" }],
+  // "Activity from <friends>" on a film page (its link is /<user>/friends/film/<slug>/).
+  ["a[href*='/friends/'], .alter-for-mobile", { friends: "amigos" }],
+  [".error-page, .error, section, p", { contact: "fala" }],
+  [".comment-controls", { Newest: "Mais recentes" }],
+  ["a[href*='/stats/']", { example: "exemplo" }],
+  // A Patron's poster and backdrop picker: "This <item> only", "Reset for <item>", "Save changes".
+  [".js-image-type, .js-object-name", { poster: "pôster", backdrop: "fundo" }],
+  [".content-media-picker-footer", { This: "Só este", only: "", "Reset for": "Restaurar para", changes: "alterações", for: "para" }],
+  [".smenu-label", { Show: "Mostrar" }],
+  ["button.option, .smenu-menu, .smenu", { Any: "Qualquer" }],
+  [".tabbed nav, .tabbed, .sub-nav, .navlist, nav", { Friends: "Amigos", You: "Tu", Incoming: "Recebidas", Blocked: "Bloqueados", All: "Todos" }],
+  ["a.accessory", { Official: "Oficiais", All: "Tudo" }],
+  [".conjunction", { and: "e" }],
+  // "Joined <time>há 2 anos</time>" under an HQ's name
+  [".member-since", { Joined: "Entrou" }],
+  ["a.view-list", { List: "Lista" }],
+  // "Show <supported> HTML" under a comment box: "Ver <o> HTML aceito".
+  [".js-allowed-html", { Show: "Ver", supported: "o", HTML: "HTML aceito" }],
+  ["a.load-more-button, .load-more", { "View more": "Ver mais" }],
+  [onJournal, {
+    Awards: "Prêmios", Community: "Comunidade", Interview: "Entrevista", Platform: "Plataforma",
+    Spotlight: "Destaque", Subscribe: "Assinar",
+  }],
+  [(p) => location.pathname.startsWith("/pro") || location.pathname.startsWith("/gift"), {
+    "Gift a Subscription": "Presentear com uma assinatura", Recipient: "Destinatário",
+    "Optional message": "Mensagem opcional", "One-time gift": "Presente único",
+    "Recurring subscription": "Assinatura recorrente", "Give as a gift": "Presentear", Coupon: "Cupom",
+    Apply: "Aplicar", Free: "Grátis", Annual: "Anual",
+  }],
+  [".crewrole", {
+    "Original Writers": "Autores originais", "Add. Directing": "Direção adicional",
+    "Camera Operators": "Operação de câmera", "Add. Photography": "Fotografia adicional",
+    "Additional Photography": "Fotografia adicional",
+  }],
   ["th, thead", {
     Count: "Quantidade", Month: "Mês", Day: "Dia", Film: "Filme", Released: "Lançamento",
-    Rewatch: "Revisto", Review: "Crítica",
+    Rewatch: "Revisto", Review: "Crítica", Name: "Nome", "half-★": "meia ★",
   }],
   [".month, [class*=datepicker]", MONTHS],
   ["[class*=datepicker]", { Mo: "S", Tu: "T", We: "Q", Th: "Q", Fr: "S", Sa: "S", Su: "D" }],
@@ -663,19 +930,110 @@ const PT_SCOPED = [
     "Import data to your account, or export your account in CSV format:": "Importe dados para tua conta ou exporte tua conta em CSV:",
     "Import your data": "Importar teus dados", "Export your data": "Exportar teus dados",
     "Choose which marketing emails we send you in": "Escolha quais e-mails de marketing a gente te manda em",
+    // "[Any] custom posters will be shown", "[Anyone] can reply to your content": a select and
+    // the rest of its sentence.
+    "custom posters will be shown": "pôster personalizado será mostrado",
+    "can reply to your content": "pode responder ao teu conteúdo",
+    "Read our post on pronouns": "Leia nosso post sobre pronomes",
+    "Read our post on custom posters": "Leia nosso post sobre pôsteres personalizados",
+    "Read our post on adult titles": "Leia nosso post sobre títulos adultos",
+    "This default can be overridden on<br /> individual reviews and lists": "Dá para mudar esse padrão<br /> em cada crítica e lista",
+    "Add favorite": "Adicionar favorito", "Copy one-time password to clipboard": "Copiar a senha de uso único",
   }],
+  ["#frm-poster-mode", { Any: "Qualquer", No: "Nenhum" }],
+  ["#frm-comment-policy", { Anyone: "Qualquer um", "Friends (people you follow)": "Amigos (quem tu segue)", You: "Só tu" }],
 ];
 // Only text whose trimmed form is a key of some scope pays for the closest() calls.
 const SCOPED_KEYS = new Set(PT_SCOPED.flatMap(([, dict]) => Object.keys(dict)));
 
-const count = (one, many) => (m, n) => `${n} ${n === "1" ? one : many}`;
+// "1,285,655" is written "1.285.655" in Portuguese and "4.04" is "4,04" (a "2.5K" stays as is).
+const num = (n) => (/^\d{1,3}(,\d{3})+$/.test(n) ? n.replace(/,/g, ".") : /^\d+\.\d+$/.test(n) ? n.replace(".", ",") : n);
+const count = (one, many) => (m, n) => `${num(n)} ${n === "1" ? one : many}`;
+const DAYS = { Monday: "na segunda-feira", Tuesday: "na terça-feira", Wednesday: "na quarta-feira",
+  Thursday: "na quinta-feira", Friday: "na sexta-feira", Saturday: "no sábado", Sunday: "no domingo" };
+const MONTH_NAMES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
+  "setembro", "outubro", "novembro", "dezembro"];
+const MONTH_RE = "(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)";
+const FULL_MONTH_RE = "(January|February|March|April|May|June|July|August|September|October|November|December)";
+const fullMonth = (mo) => MONTH_NAMES[Object.keys(MONTHS).indexOf(mo.slice(0, 3))];
+// "Dec 3, 2026, 11:52 PM" (a time's tooltip) -> "3 dez 2026, 23:52"
+const clock = (h, min, ampm) => `${(Number(h) % 12) + (ampm === "PM" ? 12 : 0)}:${min}`;
+// A time.timeago's short form: 44m, 3h, 6d, 2w, 1mo, 7y.
+const AGO = { s: ["s", "s"], m: ["min", "min"], h: ["h", "h"], d: ["d", "d"], w: ["sem", "sem"],
+  mo: ["mês", "meses"], y: ["ano", "anos"] };
+const ROLES = {
+  director: "Direção", directors: "Direção", producer: "Produção", writer: "Roteiro", editor: "Montagem",
+  cinematography: "Fotografia", composer: "Trilha sonora", choreography: "Coreografia",
+  "costume design": "Figurino", casting: "Seleção de elenco", makeup: "Maquiagem", sound: "Som",
+  "visual effects": "Efeitos visuais", "special effects": "Efeitos especiais",
+  "production design": "Direção de arte", "art direction": "Direção de arte", stunts: "Dublês",
+  lighting: "Iluminação", "camera operator": "Operação de câmera", "executive producer": "Produção executiva",
+  "original writer": "Autor original", "set decoration": "Cenografia", songs: "Canções",
+  "title design": "Design de títulos", hairstyling: "Cabelo", "assistant director": "Assistente de direção",
+  "additional directing": "Direção adicional", "additional photography": "Fotografia adicional",
+  story: "Argumento", animation: "Animação", camera: "Câmera",
+};
+// Patterns only tried inside one part of the page (a scope, as in PT_SCOPED).
+const PT_SCOPED_PATTERNS = [
+  ["time, .timeago", [
+    [/^on (\d{4}-\d\d-\d\d)$/, "em $1"],
+    [/^(\d+)(s|m|h|d|w|mo|y)$/, (m, n, u) => `${n} ${AGO[u][n === "1" ? 0 : 1]}`],
+  ]],
+  // A person in search results: "Editor for <film>" -> "Montagem em <film>".
+  [".film-metadata", [
+    [/^([A-Za-z. ]+) for$/, (m, role) => (ROLES[role.toLowerCase()] ? `${ROLES[role.toLowerCase()]} em` : m)],
+  ]],
+  [".smenu-menu, .smenu", [
+    [/^(.+)’s Diary Date$/, "Data no diário de $1"],
+    [/^(.+)’s Rating$/, "Nota de $1"],
+  ]],
+  [".replace-if-you, h1, .ui-block-heading, p, section", [
+    [/^logged any entries for films during (\d{4})\.$/, "registrou nenhum filme em $1."],
+  ]],
+];
 const PT_PATTERNS = [
   [/^Show (\d+) more$/, "Mostrar mais $1"],
   [/^([\d.,]+[KM]?)\s+likes?$/, count("curtida", "curtidas")],
   [/^(\d+)\s+mins?$/, "$1 min"],
   [/^(\d+)\s+mins?(\s+)More at$/, "$1 min$2Mais em"],
   [/^([\d.,]+[KM]?)\s+fans$/, "$1 fãs"],
-  [/^There are ([\d,.]+) films\.$/, "Há $1 filmes."],
+  [/^There are ([\d,.]+) films\.$/, (m, n) => `Há ${num(n)} filmes.`],
+  [/^There are ([\d,.]+) films similar to$/, (m, n) => `Há ${num(n)} filmes parecidos com`],
+  [/^There is 1 film similar to$/, "Há 1 filme parecido com"],
+  [/^([\d.,]+[KM]?)\s+titles?$/, count("título", "títulos")],
+  [/^([\d.,]+[KM]?)\s+[Cc]omments?$/, count("comentário", "comentários")],
+  [/^([\d.,]+[KM]?)\s+followers?$/, count("seguidor", "seguidores")],
+  [/^following ([\d.,]+[KM]?)$/, (m, n) => `seguindo ${num(n)}`],
+  [/^([\d.,]+[KM]?)\s+[Ww]atched$/, (m, n) => `${num(n)} ${n === "1" ? "viu" : "viram"}`],
+  [/^([\d.,]+[KM]?)\s+clones?$/, count("clone", "clones")],
+  [/^([\d,]+) entr(y|ies) in list$/, (m, n, y) => `${num(n)} ${y === "y" ? "item" : "itens"} na lista`],
+  // "Newest 19" and a long dash (char 8212) over a list's comments
+  [new RegExp(`^Newest ([\\d,]+) ${String.fromCharCode(8212)}$`), (m, n) => `Os ${num(n)} mais recentes ·`],
+  [/^Season (\d+), Episode (\d+)$/, "Temporada $1, episódio $2"],
+  [new RegExp(`^${FULL_MONTH_RE} #(\\d+)$`), (m, mo, n) => `${fullMonth(mo)[0].toUpperCase()}${fullMonth(mo).slice(1)} #${n}`],
+  [/^on (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$/, (m, d) => DAYS[d] + ","],
+  [new RegExp(`^${MONTH_RE} (\\d{1,2}), (\\d{4})$`), (m, mo, d, y) => `${d} ${MONTHS[mo]} ${y}`],
+  [new RegExp(`^${MONTH_RE} (\\d{1,2}), (\\d{4}),? (\\d{1,2}):(\\d\\d) (AM|PM)$`),
+    (m, mo, d, y, h, min, ap) => `${d} ${MONTHS[mo]} ${y}, ${clock(h, min, ap)}`],
+  [new RegExp(`^Joined ${MONTH_RE} (\\d{1,2}), (\\d{4})$`), (m, mo, d, y) => `Entrou em ${d} ${MONTHS[mo]} ${y}`],
+  [/^(\d+) of (\d+)$/, "$1 de $2"],
+  [/^([\d.]+) Stars?$/, (m, n) => `${num(n)} ${n === "1" ? "estrela" : "estrelas"}`],
+  // Tooltips
+  [/^Watched by ([\d,]+) members?$/, (m, n) => `Visto por ${num(n)} ${n === "1" ? "membro" : "membros"}`],
+  [/^Liked by ([\d,]+) members?$/, (m, n) => `Curtido por ${num(n)} ${n === "1" ? "membro" : "membros"}`],
+  [/^Appears in ([\d,]+) lists?$/, (m, n) => `Aparece em ${num(n)} ${n === "1" ? "lista" : "listas"}`],
+  [/^([\d,]+) (half-★|[★]+½?) ratings? \((\d+%)\)$/,
+    (m, n, s, p) => `${num(n)} ${n === "1" ? "nota" : "notas"} ${s === "half-★" ? "de meia ★" : s} (${p})`],
+  [/^Select your preferred (poster|backdrop)$/, (m, k) => `Escolha teu ${k === "poster" ? "pôster" : "fundo"}`],
+  [/^([\d,]+) films? liked$/, (m, n) => `${num(n)} ${n === "1" ? "filme curtido" : "filmes curtidos"}`],
+  [/^([\d,]+) films? watched$/, (m, n) => `${num(n)} ${n === "1" ? "filme visto" : "filmes vistos"}`],
+  [/^No (half-★|[★]+½?) ratings$/, (m, s) => `Nenhuma nota ${s === "half-★" ? "de meia ★" : s}`],
+  [/^Weighted average of ([\d.]+) based on ([\d,]+) ratings?$/,
+    (m, a, n) => `Média ponderada de ${num(a)} com base em ${num(n)} ${n === "1" ? "nota" : "notas"}`],
+  [/^Statistics for (.+)$/, "Estatísticas de $1"],
+  [/^Read (.+)’s review$/, "Ler a crítica de $1"],
+  [/^Search (.+)’s reviews and lists$/, "Buscar nas críticas e listas de $1"],
+  [/^(.+) \(voice\)$/, "$1 (voz)"],
   [/^([\d,.]+)\s+films watched$/, "$1 filmes vistos"],
   [/^([\d.,]+[KM]?)\s+films?$/, count("filme", "filmes")],
   [/^([\d.,]+[KM]?)\s+reviews?$/, count("crítica", "críticas")],
@@ -704,20 +1062,63 @@ const PT_PREFIXES = [
   [/^Story by /, "Matéria de "],
   [/^Follow (?=\S)/, "Seguir ", ".button-text"],
   [/^Following (?=\S)/, "Seguindo ", ".button-text"],
+  [/^Alternative title: /, "Título alternativo: "],
+  // Tooltips and screen-reader labels around a name, a service or a film
+  [/^Rated by /, "Avaliado por "],
+  [/^Reviewed by /, "Criticado por "],
+  [/^Watched by (?=\D)/, "Visto por "],
+  [/^Liked by (?=\D)/, "Curtido por "],
+  [/^View on /, "Ver em "],
+  [/^Letterboxd on /, "Letterboxd no "],
+  [/^Rent from /, "Alugar em "],
+  [/^Buy from /, "Comprar em "],
+  [/^Watch at /, "Assistir em "],
+  [/^Flag for (the )?/, "Bandeira: "],
+  [/^Poster for /, "Pôster de "],
+  [/^RSS feed for /, "Feed RSS de "],
+  // A list editor's row buttons ("Delete <film>", "Actions for <film>")
+  [/^Actions for /, "Ações: ", "button"],
+  [/^Delete (?=\S)/, "Apagar ", "button.action"],
 ];
+// What people wrote: reviews, bios, list notes, comments. Letterboxd marks most of it
+// .body-text.-prose; the rest of .body-text (the profile's favorites box, empty states, the
+// "There are N films" line, help paragraphs) is its own interface and is translated.
+const PEOPLE_TEXT = ".body-text.-prose, .js-review-body, .js-bio-content, .bio, .collapsible-text, " +
+  ".js-collapsible-text, .comment-body, .activity-comment-text, .list-description";
 const PT_SKIP =
-  "script, style, textarea, input, select, [contenteditable], .review, .collapsible-text, " +
+  // A review page is one section.review: only its text is skipped, not its buttons and comments.
+  "script, style, textarea, input, select, [contenteditable], div.review:not(.-boxed), " + PEOPLE_TEXT + ", " +
   ".frame-title, .headline-1, .title-1, .film-title-wrapper, " +
   ".displayname, .person-display-name, .list-title, .text-sluglist, .cast-list, .tag, a[href*='/tag/'], " +
   ".lbx-stream, .lbx-none";
-const PT_INSIDE_SKIP = "a[href^='/films/genre/'], #has-cast-overflow, .sourcecategory, .collapsible-text .reveal";
+// Letterboxd's own labels inside skipped blocks: a genre link (one of the fixed genres) in a list
+// of names, the cast list's "Show All…", a story's category in front of its blurb, a review's
+// spoiler warning, the "no review yet" box of his own diary entry.
+const PT_INSIDE_SKIP = `${GENRE_LINK}, #has-cast-overflow, .sourcecategory, .collapsible-text .reveal, ` +
+  ".js-spoiler-container, .js-spoiler-container > *, .show-for-owner > .review.-boxed *, " +
+  // Two settings selects whose options are Letterboxd's words (the value sent stays English).
+  "#frm-poster-mode > option, #frm-comment-policy > option";
 const translated = new Map(); // text node -> its English original, to undo when switched off
 
 function inScope(parent, scope) {
   return typeof scope === "function" ? scope(parent) : Boolean(parent.closest(scope));
 }
 
-function translateFrom(text, parent) {
+// Only the regex patterns that wrap a name or title in fixed words ("Poster for X", "X (voice)",
+// "Rated by X", "Watched by N members"); a bare word never matches here.
+function translatePatterns(text, parent) {
+  const key = text.trim().replace(/\s+/g, " ");
+  if (!key) return null;
+  for (const [re, to] of PT_PATTERNS) if (re.source.includes(" ") && re.test(key)) return key.replace(re, to);
+  for (const [re, to, scope] of PT_PREFIXES) if (re.test(key) && (!scope || inScope(parent, scope))) return key.replace(re, to);
+  return null;
+}
+
+// patternsOnly: the text may be a name or a title (a cast tooltip, an avatar, a poster's alt),
+// so a whole-string dictionary match ("Director", "Home") must not apply; only the anchored
+// patterns around it ("Poster for <title>", "<role> (voice)") do.
+function translateFrom(text, parent, patternsOnly) {
+  if (patternsOnly) return translatePatterns(text, parent);
   const raw = text;
   const trimmed = raw.trim();
   if (!trimmed) return null;
@@ -734,15 +1135,24 @@ function translateFrom(text, parent) {
     }
   }
   if (out === undefined) out = PT[key] ?? PT[raw];
-  if (out === undefined && trimmed.length <= 80) {
-    for (const [re, to] of PT_PATTERNS) if (re.test(trimmed)) {
-      out = trimmed.replace(re, to);
+  if (out === undefined && parent && key.length <= 80) {
+    for (const [scope, list] of PT_SCOPED_PATTERNS) {
+      for (const [re, to] of list) if (re.test(key) && inScope(parent, scope)) {
+        out = key.replace(re, to);
+        break;
+      }
+      if (out !== undefined) break;
+    }
+  }
+  if (out === undefined && key.length <= 80) {
+    for (const [re, to] of PT_PATTERNS) if (re.test(key)) {
+      out = key.replace(re, to);
       break;
     }
   }
   if (out === undefined && parent) {
-    for (const [re, to, scope] of PT_PREFIXES) if (re.test(trimmed) && (!scope || inScope(parent, scope))) {
-      out = trimmed.replace(re, to);
+    for (const [re, to, scope] of PT_PREFIXES) if (re.test(key) && (!scope || inScope(parent, scope))) {
+      out = key.replace(re, to);
       break;
     }
   }
@@ -757,49 +1167,220 @@ function translateFrom(text, parent) {
 const TITLE_LINK = /^(\/[^/]+)?\/(film|list)\/[^/]+(\/\d+)?\/?$/;
 function inTitleLink(el) {
   const a = el.closest("a[href]");
-  // /list/new/ is the "Start a new list…" action, not a list's title.
-  return Boolean(a && a.hostname === location.hostname && TITLE_LINK.test(a.pathname) && a.pathname !== "/list/new/");
+  // /list/new/ is the "Start a new list…" action, not a list's title; a "#" link (Report this
+  // page) only opens a menu, though its pathname is the page's own.
+  return Boolean(a && a.hostname === location.hostname && TITLE_LINK.test(a.pathname) &&
+    a.pathname !== "/list/new/" && !a.getAttribute("href").startsWith("#"));
 }
 
-function translateNode(node) {
-  const parent = node.parentElement;
-  if (!parent) return;
-  // Letterboxd's own labels inside skipped blocks: a genre link (one of the fixed genres) in a
-  // list of names, the cast list's "Show All…", a story's category in front of its blurb.
-  if (!parent.matches(PT_INSIDE_SKIP)) {
-    if (parent.closest(PT_SKIP)) return;
-    // .body-text holds what people wrote (reviews, bios, list notes), except Letterboxd's own
-    // footnotes and the settings page's help paragraphs.
-    const body = parent.closest(".body-text");
-    if (body && !body.matches(".footnote") && !onSettings()) return;
-  }
-  // A review's heading ("Review by <name>") is a link to the review: only its own label is
-  // translated there (the name sits in .displayname, which is skipped).
-  if (inTitleLink(parent) && !(parent.matches("a.context") && node.nodeValue.trim() === "Review by")) return;
-  const to = translateFrom(node.nodeValue, parent);
+function setText(node, to) {
   if (to === null || to === node.nodeValue) return;
   translated.set(node, node.nodeValue);
   node.nodeValue = to;
 }
 
+// "<Jay>’s films" (a review page's heading): Portuguese puts the word before the name, so the
+// "’s films" node goes empty and our own text node "Filmes de " is added before the name's span
+// (removed again when the translation is switched off).
+const OWNER_HEADINGS = { "’s films": "Filmes de " };
+const inserted = [];
+function ownerHeading(node, owner) {
+  const name = node.previousSibling;
+  // Never inside a React component (its next render would meet a node it does not own).
+  if (!(name instanceof Element) || !name.matches(".shortname-width-limit") || name.closest(PT_SKIP) ||
+    name.closest(".react-component, [data-component-class]")) return;
+  setText(node, "");
+  const before = name.previousSibling;
+  if (before && before.lbxInserted) return;
+  const text = document.createTextNode(owner);
+  text.lbxInserted = true;
+  inserted.push(text);
+  name.before(text);
+}
+
+const SUMMARY = ".activity-summary, .attribution-detail";
+function translateNode(node) {
+  const parent = node.parentElement;
+  if (!parent) return;
+  const owner = OWNER_HEADINGS[node.nodeValue.trim()];
+  if (owner) return ownerHeading(node, owner);
+  // The lookup first: most text on a page has no translation, and the checks below (closest()
+  // against long selector lists) cost several times more than it does on a 7,000-node page.
+  const to = translateFrom(node.nodeValue, parent);
+  if (to === null) return;
+  if (!parent.matches(PT_INSIDE_SKIP) && parent.closest(PT_SKIP)) return;
+  // An activity line is one sentence built from several nodes: translateSummary reads it whole.
+  if (parent.closest(SUMMARY)) return;
+  // A review's heading ("Review by <name>") is a link to the review: only its own label is
+  // translated there (the name sits in .displayname, which is skipped).
+  // The film panel's "Logged" links to his own entry (/user/film/slug/) but shows no title.
+  // A time inside a comment's permalink is never a title either.
+  if (inTitleLink(parent) && !(parent.matches("a.context") && node.nodeValue.trim() === "Review by") &&
+    !parent.closest(".actions-panel, time")) return;
+  setText(node, to);
+}
+
+// ---------- Activity lines ----------
+// "<name> rewatched, liked and rated <film> ★★★ on Saturday Nov 28, 2026", "<name> liked
+// <kyle’s> ★★ review of <film>", "<name> added <film> to his watchlist", "You liked <film> 44m".
+// Each piece keeps its place (no node moves): the verbs, the joining words and the date are
+// translated, the names and titles stay, and a possessive "kyle’s" loses its "’s" when the verb
+// in front already says "a crítica de".
+const VERBS = {
+  watched: "viu", rewatched: "reviu", liked: "curtiu", rated: "avaliou", reviewed: "criticou",
+  logged: "registrou", added: "adicionou", followed: "seguiu", created: "criou", cloned: "clonou",
+  updated: "atualizou", wrote: "escreveu", "commented on": "comentou", "replied to": "respondeu",
+};
+function verbsPT(text) {
+  const m = text.match(/^(You )?([a-z][a-z ,]*)$/);
+  if (!m) return null;
+  const pt = m[2].split(/, and |, | and /).map((v) => VERBS[v]);
+  if (!pt.length || pt.some((v) => !v)) return null;
+  const last = pt.pop();
+  return (m[1] ? "Tu " : "") + (pt.length ? `${pt.join(", ")} e ${last}` : last);
+}
+const POSSESSIVE = /^(.+?)[’']s$/;
+const ownWatchlist = (a) => /\/watchlist\/?$/.test(a.getAttribute("href") || "");
+
+function nextElement(node) {
+  let n = node.nextSibling;
+  while (n && n.nodeType === Node.TEXT_NODE && !n.nodeValue.trim()) n = n.nextSibling;
+  return n && n.nodeType === Node.ELEMENT_NODE ? n : null;
+}
+
+function translateSummary(p) {
+  if (p.closest(PT_SKIP)) return;
+  const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) nodes.push(n);
+  for (const node of nodes) {
+    const raw = node.nodeValue;
+    const text = raw.trim().replace(/\s+/g, " ");
+    if (!text) continue;
+    const el = node.parentElement;
+    // Names, titles and ratings stay as they are.
+    if (el.closest("a.name, a.owner, .rating, .displayname") || el.matches("strong.name")) continue;
+    const target = el.closest("a.target");
+    if (target && !el.closest(".context")) continue;
+    const secondary = el.closest("a.secondary");
+    if (secondary) {
+      // "his watchlist" -> "watchlist" (the "to" in front became "à"); a list's name stays.
+      if (/^(his|her|their|your|my) watchlist$/i.test(text)) setText(node, raw.replace(text, "watchlist"));
+      continue;
+    }
+    let to = null;
+    const verbs = verbsPT(text);
+    if (verbs) {
+      to = verbs;
+      // "liked <kyle’s> <★★ review of> <film>": "curtiu a crítica de <kyle> <★★ sobre> <film>".
+      const next = el === p || !target ? nextElement(node) : null;
+      if (next && next.matches("strong.name") && POSSESSIVE.test(next.textContent.trim())) {
+        const t = nextElement(next);
+        const ctx = t && t.matches("a.target") ? t.querySelector(".context") : null;
+        const ctxText = ctx ? ctx.textContent.trim() : "";
+        const kind = /review of$/.test(ctxText) ? "a crítica de" : /\/list\//.test(t?.getAttribute("href") || "") ? "a lista de" : "";
+        if (kind) {
+          to = `${verbs} ${kind}`;
+          for (const n of next.childNodes) {
+            if (n.nodeType === Node.TEXT_NODE && POSSESSIVE.test(n.nodeValue.trim())) setText(n, n.nodeValue.replace(/[’']s(\s*)$/, "$1"));
+          }
+        }
+      }
+    } else if (text === "to") {
+      const next = nextElement(node);
+      if (next && next.matches("a.secondary")) to = ownWatchlist(next) ? "à" : "à lista";
+    } else if (text === "review of") {
+      to = el.closest(".context")?.closest("a.target")?.previousElementSibling?.matches("strong.name") ? "sobre" : "a crítica de";
+    } else if (/^(commented on|liked) (his|her|their|your) own review of$/.test(text)) {
+      to = text.startsWith("liked") ? "curtiu a própria crítica de" : "comentou a própria crítica de";
+    } else if (/^(.+) review of$/.test(text)) {
+      const v = verbsPT(text.replace(/ review of$/, ""));
+      if (v) to = `${v} a crítica de`;
+    } else {
+      to = translateFrom(raw, el);
+      if (to !== null) {
+        setText(node, to);
+        continue;
+      }
+    }
+    if (to !== null) setText(node, raw.replace(raw.trim(), to));
+  }
+}
+
+// ---------- Attributes: tooltips, screen-reader labels, placeholders, image descriptions ----------
+const ATTRS = ["title", "data-original-title", "aria-label", "placeholder", "alt"];
+const ATTR_SELECTOR = ATTRS.map((a) => `[${a}]`).join(", ");
+// The header's search boxes and Activity tooltip are set by addHeaderLinks; our own nodes are
+// already Portuguese.
+const ATTR_SKIP = "script, style, .js-review-body, .lbx-stream, .lbx-none, [data-lbx-placeholder], [data-lbx-title]";
+const translatedAttrs = new Map(); // element -> Map(attribute -> English original)
+
+// The attributes that can carry a name or a title, and the elements where they do: a cast or
+// crew link, an avatar, a poster or its image, anything inside a title or member link.
+const NAME_ATTR = new Set(["title", "data-original-title", "aria-label", "alt"]);
+// Only the element that shows the name itself: a button inside a poster ("You watched this
+// film") or a link to a review ("Read review") is still interface.
+const NAME_HOLDERS = "img, a.text-slug, .avatar, .watchedstate-avatar, a.frame, .frame-title, .displayname";
+function holdsName(el) {
+  if (el.matches(NAME_HOLDERS)) return true;
+  const a = el.closest("a[href]");
+  // A member's own link (/<name>/) shows that member's name.
+  return Boolean(a && a.hostname === location.hostname && /^\/[A-Za-z0-9_]+\/$/.test(a.pathname) &&
+    !/^\/(films|lists|members|journal|activity|pro|about|settings|search|crew|news|apps)\/$/.test(a.pathname));
+}
+
+function translateAttr(el, name) {
+  const value = el.getAttribute(name);
+  if (!value || value.length > 200) return;
+  // A data-html tooltip writes its no-break spaces as the "&nbsp;" entity.
+  const to = translateFrom(value.replace(/&nbsp;/g, " "), el, NAME_ATTR.has(name) && holdsName(el));
+  if (to === null || to === value || el.closest(ATTR_SKIP)) return;
+  let saved = translatedAttrs.get(el);
+  if (!saved) translatedAttrs.set(el, (saved = new Map()));
+  saved.set(name, value);
+  el.setAttribute(name, to);
+}
+
+function translateAttrs(el) {
+  for (const name of ATTRS) if (el.hasAttribute(name)) translateAttr(el, name);
+}
+
 function translateTree(rootNode) {
   if (!settings.enabled || !settings.ptBR || !rootNode) return;
-  if (rootNode.nodeType === Node.TEXT_NODE) return translateNode(rootNode);
+  if (rootNode.nodeType === Node.TEXT_NODE) return translateText(rootNode);
   if (rootNode.nodeType !== Node.ELEMENT_NODE) return;
   const walker = document.createTreeWalker(rootNode, NodeFilter.SHOW_TEXT);
   for (let n = walker.nextNode(); n; n = walker.nextNode()) translateNode(n);
+  const summary = rootNode.closest(SUMMARY);
+  if (summary) translateSummary(summary);
+  else for (const s of rootNode.querySelectorAll(SUMMARY)) translateSummary(s);
+  if (rootNode.matches(ATTR_SELECTOR)) translateAttrs(rootNode);
+  for (const el of rootNode.querySelectorAll(ATTR_SELECTOR)) translateAttrs(el);
+}
+
+// One text node that changed or arrived alone: an activity line is read again whole.
+function translateText(node) {
+  const summary = node.parentElement?.closest(SUMMARY);
+  if (summary) translateSummary(summary);
+  else translateNode(node);
 }
 
 function untranslateAll() {
   for (const [node, original] of translated) if (node.isConnected) node.nodeValue = original;
   translated.clear();
+  for (const [el, saved] of translatedAttrs) for (const [name, original] of saved) el.setAttribute(name, original);
+  translatedAttrs.clear();
+  for (const text of inserted) text.remove();
+  inserted.length = 0;
 }
 
+const pageLang = document.documentElement.lang;
 function applyLanguage() {
   if (settings.enabled && settings.ptBR) {
     document.documentElement.lang = "pt-BR";
     translateTree(document.body);
   } else {
+    document.documentElement.lang = pageLang;
     untranslateAll();
   }
 }
@@ -812,11 +1393,16 @@ function startLanguage() {
   languageObserver = new MutationObserver((records) => {
     if (!settings.enabled || !settings.ptBR) return;
     for (const r of records) {
-      if (r.type === "characterData") translateNode(r.target);
+      if (r.type === "characterData") translateText(r.target);
+      else if (r.type === "attributes") translateAttr(r.target, r.attributeName);
       else for (const n of r.addedNodes) translateTree(n);
     }
   });
-  languageObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+  // Attributes too: React and Letterboxd's tooltip script rewrite title, aria-label and
+  // data-original-title after the first paint.
+  languageObserver.observe(document.body, {
+    childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS,
+  });
   applyLanguage();
 }
 

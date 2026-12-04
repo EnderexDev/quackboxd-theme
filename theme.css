@@ -795,7 +795,11 @@ html:not(.lbx-off) {
 
   } /* end of &:not(.mobile) */
 
-  /* Pop-up menus (the account menu, sort menus, the release menu). */
+  /* ---------- Menus: one look for every dropdown ----------
+     Dark glass panel, light text and icons, the hovered row a soft pill inset inside the panel
+     (the panel's padding keeps it off the edges, so the radius never cuts it), hairline dividers,
+     disabled rows muted but readable. The account menu, the Log arrow's menu and the poster's
+     dots menu have their own blocks with the same values. */
   & .subnav,
   & .smenu-menu,
   & .popmenu,
@@ -812,6 +816,378 @@ html:not(.lbx-off) {
   & .smenu-menu a,
   & .subnav a {
     border-radius: var(--lbx-r-sm);
+  }
+
+  /* Letterboxd's dropdown component (the profile's ... menu and others): its colours are
+     variables on the panel, slate in both its variants. */
+  & .dropdown-menu:is(.-legacy, .-default) {
+    --background-color: var(--lbx-glass-strong);
+    --border-color: var(--lbx-line);
+    --box-shadow-color: rgba(0, 0, 0, 0.5);
+    --box-shadow-radius: 50px;
+    --content-color: var(--lbx-soft);
+    --content-color-low-contrast: var(--lbx-muted);
+    --content-link-color: var(--lbx-soft);
+    --content-link-interaction-color: #fff;
+    --content-link-interaction-active-color: var(--lbx-text);
+    --trigger-color: var(--lbx-soft);
+    --divider-color: var(--lbx-line);
+    --divider-color-rgb: 255, 255, 255;
+    --divider-color-alpha: 0.08;
+    --selected-background-color: var(--lbx-s2);
+    --selected-content-color: #fff;
+    --selected-trigger-color: #fff;
+    --selected-icon-color: var(--lbx-text);
+    --selected-active-background-color: var(--lbx-s3);
+    --selected-active-content-color: #fff;
+    --selected-active-trigger-color: #fff;
+    color: var(--lbx-soft);
+    font-family: var(--lbx-font);
+  }
+
+  & .dropdown-menu .dropdown-menulist {
+    padding: 6px;
+  }
+
+  & .dropdown-menu .dropdown-menulist .menuitem.-trigger > :is(a, button) {
+    border-radius: var(--lbx-r-sm);
+    text-shadow: none;
+    transition: background-color 150ms var(--lbx-ease), color 150ms var(--lbx-ease);
+  }
+
+  & .dropdown-menu .dropdown-menulist .menuitem.-trigger [aria-disabled="true"] {
+    color: var(--lbx-muted);
+  }
+
+  & .dropdown-menu .dropdown-menulist .menuitem.-divider {
+    padding: 5px 0;
+  }
+
+  & .dropdown-menu .dropdown-menulist .menuitem.-divider hr {
+    background: var(--lbx-line);
+  }
+
+  /* The sort and filter menus (Decade, Genre, Sort by, the eye). */
+  /* Its script caps the height to the window (max-height in pixels) and the list scrolls: the
+     padding counts inside that cap, and the scroll stays on (the shared panel rule hides it). */
+  & .smenu-menu {
+    box-sizing: border-box;
+    padding: 0 6px 6px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    color: var(--lbx-soft);
+    font-family: var(--lbx-font);
+  }
+
+  /* The header row repeats the menu's label over its trigger: plain text, no slate strip. It
+     stays on top while the list scrolls, so it is opaque. */
+  & .smenu-menu > .smenu-selected,
+  & .smenu-menu .smenu-selected {
+    margin: 0 -6px 4px;
+    padding: 12px 16px 9px;
+    color: var(--lbx-text);
+    text-shadow: none;
+    text-transform: none;
+    letter-spacing: 0;
+    font: 600 13px var(--lbx-font);
+    background: #16161c;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom: 1px solid var(--lbx-line);
+  }
+
+  & .smenu-menu > .smenu-overflowindicator > .fade {
+    background-image: linear-gradient(rgba(22, 22, 28, 0), rgba(22, 22, 28, 0.95));
+  }
+
+  & .smenu-menu li {
+    font-size: 13px;
+  }
+
+  & .smenu-menu li :is(a, button, span).item,
+  & .smenu-menu li .smenu-sublabel {
+    color: var(--lbx-soft);
+    text-shadow: none;
+    padding: 5px 10px;
+    border-radius: var(--lbx-r-sm);
+    font-size: 13px;
+    line-height: 1.25;
+    transition: background-color 150ms var(--lbx-ease), color 150ms var(--lbx-ease);
+  }
+
+  & .smenu-menu li ul li :is(a, span).item {
+    padding-left: 24px;
+  }
+
+  & .smenu-menu li .smenu-sublabel,
+  & .smenu-menu li .smenu-sublabel.-uppercase {
+    color: var(--lbx-muted);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 10px 4px;
+  }
+
+  & .smenu-menu li :is(a, button, span).item:not([aria-selected="true"]):hover {
+    color: #fff;
+    text-shadow: none;
+    background: var(--lbx-s2);
+  }
+
+  & .smenu-menu li :is(a, button, span).item:not([aria-selected="true"]):active {
+    background: var(--lbx-s3);
+  }
+
+  & .smenu-menu li :is(a, button, span).item :is(span, small, a),
+  & .smenu-menu li :is(a, button, span).item:not([aria-selected="true"]):hover :is(span, small),
+  & .smenu-menu li small,
+  & .smenu-menu li.smenu-subselected small {
+    color: var(--lbx-muted);
+    text-shadow: none;
+  }
+
+  & .smenu-menu li.smenu-subselected :is(a, span).item,
+  & .smenu-menu li .smenu-subselected :is(a, span).item,
+  & .smenu-menu li.smenu-subselected > .selected,
+  & .smenu-menu li > [aria-selected="true"] {
+    color: #fff;
+    text-shadow: none;
+  }
+
+  & .smenu-menu li > :is(.disabled, .selected, [aria-selected="true"]) {
+    padding: 6px 10px;
+    font-size: 13px;
+    text-shadow: none;
+  }
+
+  & .smenu-menu li > .disabled,
+  & .smenu-menu li small.note {
+    color: var(--lbx-muted);
+    text-shadow: none;
+  }
+
+  /* The selected row's check (Letterboxd's green), in the menu's light colour. */
+  & .smenu-menu li .smenu-subselected :is(a, span).item .icon::before {
+    border-color: var(--lbx-text);
+  }
+
+  & .smenu-menu li :is(.divider-line, .divider-line-below) {
+    border-color: var(--lbx-line);
+  }
+
+  & .smenu-menu li.divider-line.-inset::before {
+    background: var(--lbx-line);
+  }
+
+  & .smenu-menu li .item.-count > .count,
+  & .smenu-menu li.smenu-subselected .item.-count > .count {
+    color: var(--lbx-soft);
+    background: var(--lbx-s3);
+  }
+
+  & .smenu-menu li .item.-count:hover > .count {
+    color: #fff;
+    background: var(--lbx-s3);
+  }
+
+  & .smenu-menu .option-label {
+    padding: 6px 12px 6px 10px;
+    border-radius: var(--lbx-r-sm);
+  }
+
+  & .smenu-menu .option-label:hover {
+    background: var(--lbx-s2);
+  }
+
+  & .smenu-menu .option-label.-toggle > .label {
+    color: var(--lbx-soft);
+    text-shadow: none;
+  }
+
+  & .smenu-menu .option-label.-toggle .state > .track {
+    background-color: var(--lbx-s3);
+  }
+
+  & .smenu-menu .segmented-control > .options {
+    background-color: var(--lbx-s2);
+    box-shadow: none;
+  }
+
+  & .smenu-menu .segmented-control > .options > .option {
+    color: var(--lbx-soft);
+  }
+
+  & .smenu-menu .segmented-control > .options > :is(.option.-selected, .option[aria-selected="true"]) {
+    color: #fff;
+    background-color: var(--lbx-s3);
+  }
+
+  & .smenu-menu li.note p,
+  & .smenu-menu li.note p a,
+  & .smenu-menu li.extended-services-title {
+    color: var(--lbx-soft);
+    text-shadow: none;
+  }
+
+  /* The menu's script writes its position in screen pixels (a translate on a box at the end of
+     <body>), and the page zoom scaled them again: the Sort menu opened about 240px right of its
+     label at 1.2. As with the poster tooltip, the box undoes the zoom and its rows take it back. */
+  & body > .smenu-menu:not(.-static) {
+    zoom: calc(1 / var(--lbx-zoom, 1));
+    padding: 0 calc(6px * var(--lbx-zoom, 1)) calc(6px * var(--lbx-zoom, 1));
+    border-radius: calc(var(--lbx-r-md) * var(--lbx-zoom, 1));
+  }
+
+  & body > .smenu-menu:not(.-static) > * {
+    zoom: var(--lbx-zoom, 1);
+  }
+
+  /* The Journal's Sections and Newsletter drawers: a band of dark glass under the bar, the
+     sections as soft pills. */
+  & .journal-navigation-menu > .cyclorama {
+    background: var(--lbx-glass-strong);
+    -webkit-backdrop-filter: var(--lbx-blur);
+    backdrop-filter: var(--lbx-blur);
+    border-bottom: 1px solid var(--lbx-line);
+  }
+
+  /* The bar's own strip while a drawer is open (slate under the dark band). */
+  & .journal-header .modestypanel {
+    background-color: var(--lbx-glass-strong);
+  }
+
+  & .journal-navigation-menu {
+    color: var(--lbx-soft);
+  }
+
+  & .journal-navigation-menu-section.-call-sheet .archivenav .navlist a {
+    display: inline-block;
+    margin: -4px -10px;
+    padding: 4px 10px;
+    border-radius: var(--lbx-r-sm);
+    color: var(--lbx-soft);
+    text-decoration: none;
+    transition: background-color 150ms var(--lbx-ease), color 150ms var(--lbx-ease);
+  }
+
+  & .journal-navigation-menu-section.-call-sheet .archivenav .navlist a:is(:hover, :focus-visible) {
+    color: #fff;
+    background: var(--lbx-s2);
+  }
+
+  & .journal-navigation-menu-section.-call-sheet .archivenav > .navgroup > .title {
+    color: var(--lbx-muted);
+  }
+
+  & .journal-navigation-menu-section.-call-sheet .preview > .media > .frame {
+    border-radius: var(--lbx-r-sm) var(--lbx-r-sm) 0 0;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  & .journal-navigation-menu .category-chip.-default[href] {
+    color: var(--lbx-soft);
+    background-color: var(--lbx-s2);
+    box-shadow: inset 0 0 0 1px var(--lbx-line);
+  }
+
+  & .journal-navigation-menu .category-chip.-default[href]:not([aria-disabled="true"]):is(:hover, :focus) {
+    color: #fff;
+    background-color: var(--lbx-s3);
+  }
+
+  & .journal-navigation-menu .category-chip.-default.-selected {
+    color: #fff !important;
+    background-color: rgba(255, 255, 255, 0.2) !important;
+  }
+
+  & .journal-navigation .trigger:not(:disabled):is(:hover, :focus, [aria-expanded="true"]) {
+    color: #fff;
+  }
+
+  /* The Log modal's date picker: a white card with slate cells, now dark glass with light days,
+     the hovered day a soft square and the chosen day a brighter one. */
+  & div.datepicker {
+    background: var(--lbx-glass-strong);
+    -webkit-backdrop-filter: var(--lbx-blur);
+    backdrop-filter: var(--lbx-blur);
+    border: 1px solid var(--lbx-line);
+    border-radius: var(--lbx-r-md);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    font-family: var(--lbx-font);
+  }
+
+  & .datepickerContainer {
+    background: transparent;
+  }
+
+  & div.datepicker a {
+    color: var(--lbx-soft);
+    background-color: var(--lbx-s2);
+    border-radius: 6px;
+    transition: background-color 150ms var(--lbx-ease), color 150ms var(--lbx-ease);
+  }
+
+  & div.datepicker tbody.datepickerDays a {
+    padding: 4px 2px;
+    text-align: center;
+  }
+
+  & div.datepicker th,
+  & div.datepicker thead tr.datepickerDoW th {
+    color: var(--lbx-muted);
+  }
+
+  & div.datepicker thead tr.datepickerHeader th {
+    border-bottom-color: var(--lbx-line);
+  }
+
+  & div.datepicker th a,
+  & td.datepickerNotInMonth a {
+    background-color: transparent;
+  }
+
+  & td.datepickerNotInMonth a {
+    color: var(--lbx-faint);
+  }
+
+  & th.datepickerMonth a {
+    color: var(--lbx-text);
+    border-color: var(--lbx-line);
+    background-image: none;
+  }
+
+  & div.datepicker a:is(:hover, :active),
+  & div.datepicker td.datepickerNotInMonth a:hover {
+    color: #fff;
+    background-color: var(--lbx-s3);
+  }
+
+  & th.datepickerMonth a:is(:hover, :active) {
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+
+  & div.datepicker td.datepickerDisabled a,
+  & div.datepicker td.datepickerDisabled a:hover {
+    color: var(--lbx-faint);
+    background-color: transparent;
+  }
+
+  & tbody.datepickerDays td.datepickerSelected a {
+    color: #fff;
+    font-weight: 700;
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+  & tbody.datepickerYears td.datepickerSelected,
+  & tbody.datepickerMonths td.datepickerSelected {
+    background: transparent;
+  }
+
+  & tbody:is(.datepickerYears, .datepickerMonths) td.datepickerSelected a {
+    color: #fff;
+    font-weight: 700;
+    background-color: rgba(255, 255, 255, 0.2);
   }
 
   /* ---------- Posters ---------- */
@@ -1424,7 +1800,7 @@ html:not(.lbx-off) {
 
   & #add-menu li a:hover,
   & #add-menu li button:hover {
-    background: var(--lbx-s3);
+    background: var(--lbx-s2);
     color: #fff;
   }
 
