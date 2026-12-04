@@ -36,8 +36,11 @@
       for (;;) {
         const { done, value } = await reader.read();
         if (done) break;
-        html += decoder.decode(value, { stream: true });
-        if (/data-tmdb-id="\d+"/.test(html) || html.length > PAGE_MAX) break;
+        const chunk = decoder.decode(value, { stream: true });
+        html += chunk;
+        // Only the new text is searched, with enough before it for a tag cut in two; the read
+        // goes on to the end of the id's tag, which also holds data-tmdb-type in any order.
+        if (/data-tmdb-id="\d+"[^>]*>/.test(html.slice(-(chunk.length + 300))) || html.length > PAGE_MAX) break;
       }
       const desc = html.match(/<meta name="description" content="([^"]*)"/);
       const id = html.match(/data-tmdb-id="(\d+)"/);
@@ -85,9 +88,12 @@
         const locale = (p.querySelector(".locale") || {}).textContent;
         if (!locale || locale.trim() !== COUNTRY) continue;
         if (![...p.querySelectorAll(".options a.link")].some((a) => STREAM.test(a.className))) continue;
-        const id = p.id.replace(/^source-/, "");
-        if (!id || seen.has(id)) continue;
-        seen.add(id);
+        const slug = p.id.replace(/^source-/, "");
+        if (!slug || seen.has(slug)) continue;
+        seen.add(slug);
+        // The TMDB provider id, the kind myServices holds, by content.js's own rule; the slug
+        // when it has none, so the logo still shows (it just never counts as one of his).
+        const id = (typeof self.lbxProviderIdOf === "function" && self.lbxProviderIdOf(p)) || slug;
         const img = p.querySelector(".brand img");
         list.push({
           id,
@@ -112,8 +118,9 @@
 
   async function details(msg) {
     const [overview, providers] = await Promise.all([synopsis(msg.slug, msg.lang), services(msg.slug)]);
-    // Both failed: an error, so search.js asks again next time instead of caching nothing.
-    if (overview.text == null && providers === null) return { error: "letterboxd" };
+    // The film page did not answer: an error, so search.js asks again next time instead of
+    // keeping "no synopsis" for the session (it caches every answer that is not an error).
+    if (overview.text == null) return { error: "letterboxd" };
     return { slug: msg.slug, found: true, overview: overview.text || "", providers, keyHint: overview.keyHint || false };
   }
 

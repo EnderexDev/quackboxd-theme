@@ -206,6 +206,8 @@ function providerIdOf(service) {
   if (SLUG_IDS[slug]) return SLUG_IDS[slug];
   return catalogIds.get(normName(service.querySelector(".name")?.textContent)) || 0;
 }
+// The Android app's app-details.js reads the same panel for its search and ids it with this rule.
+self.lbxProviderIdOf = providerIdOf;
 
 function filterWatchPanel() {
   const services = document.querySelector("#watch section.services");
