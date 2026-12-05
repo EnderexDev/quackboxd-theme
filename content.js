@@ -916,6 +916,24 @@ const PT_SCOPED = [
     ". You may alternatively": ". Se preferir, tu pode",
     "import to your watchlist": "importar para a tua watchlist", or: "ou", "import to a list": "importar para uma lista",
     "Select a File": "Escolher arquivo", "Start Import": "Começar importação",
+    // The summary after a file is chosen (/import/csv/)
+    "Import summary": "Resumo da importação", "Matching complete.": "Conferência concluída.",
+    "Check the results and complete your import below.": "Confira os resultados e conclua a importação abaixo.",
+    "Hide successful matches": "Ocultar os que deram certo",
+    "All titles matched successfully": "Todos os títulos foram encontrados",
+    "Skipping duplicate entry for…": "Pulando registro repetido de…",
+    "This entry already exists in your diary. Any new rating, review or tags will be added.":
+      "Este registro já está no teu diário. Nota, crítica ou tags novas serão adicionadas.",
+    "Replace title": "Trocar título", "Remove title": "Remover título",
+    "Replace this title": "Trocar este título", "Remove this title": "Remover este título",
+    "Restore this title": "Restaurar este título",
+    "No match found.": "Nenhum resultado.", "Would you like to": "Quer", "search for the title": "buscar o título",
+    "Enter name of title...": "Digite o nome do título...",
+    "Create diary entries based on watched dates": "Criar registros no diário pelas datas em que tu viu",
+    "Import reviews": "Importar críticas", "Import ratings": "Importar notas", "Import tags": "Importar tags",
+    "Import Titles": "Importar títulos", "View your profile": "Ver teu perfil",
+    // The progress line: "<strong>3</strong> titles", "<n> titles processed from <m> in your file."
+    title: "título", titles: "títulos", "titles processed from": "títulos processados de", "in your file.": "no teu arquivo.",
   }],
   [onSettings, {
     // Header and tabs
@@ -1093,6 +1111,14 @@ const PT_SCOPED_PATTERNS = [
     [/^(.+)’s Diary Date$/, "Data no diário de $1"],
     [/^(.+)’s Rating$/, "Nota de $1"],
   ]],
+  // The import summary: a title's watched date, and the count once the import is saved.
+  [".view-date", [
+    [new RegExp(`^(Re)?[Ww]atched ${MONTH_RE} (\\d{1,2}), (\\d{4})$`),
+      (m, re, mo, d, y) => `${re ? "Revisto" : "Visto"} em ${d} ${MONTHS[mo]} ${y}`],
+  ]],
+  [".js-import-progress", [
+    [/^Saved ([\d,]+) titles?\.$/, (m, n) => `${num(n)} ${n === "1" ? "título salvo" : "títulos salvos"}.`],
+  ]],
   [".replace-if-you, h1, .ui-block-heading, p, section", [
     [/^logged any entries for films during (\d{4})\.$/, "registrou nenhum filme em $1."],
   ]],
@@ -1161,8 +1187,38 @@ const PT_PATTERNS = [
 ];
 // A label in front of text a person or the catalogue wrote (alternative titles, a search query,
 // a story's source, a member's name): only the anchored label is replaced, the rest stays as is.
+// The importer's options line ("Titles will be marked as watched and diary entries, reviews,
+// ratings and tags will be added as part of this import. There is no undo...") is put together
+// by Letterboxd's script from the ticked boxes, so it is translated piece by piece.
+const IMPORT_ITEMS = { "diary entries": "entradas no diário", reviews: "críticas", "list notes": "notas da lista",
+  ratings: "notas", tags: "tags" };
+function importOptionsPt(s) {
+  const fixed = {
+    "No changes will be made to your watched titles.": "Nada vai mudar nos títulos que tu viu.",
+    "You cannot import tags by themselves. You must import them with reviews or watched dates.":
+      "Não dá para importar só as tags. Elas precisam vir com críticas ou datas em que tu viu.",
+  };
+  if (fixed[s]) return fixed[s];
+  const up = (t) => t[0].toUpperCase() + t.slice(1);
+  return s
+    .replace(" Tags cannot be added without a review or a viewing date.",
+      " As tags só entram junto com uma crítica ou uma data em que tu viu.")
+    .replace("There is no undo, so please be careful!", "Não dá para desfazer, então cuidado!")
+    .replace("There is nothing to import. Please select a", "Não há nada para importar. Escolha um arquivo")
+    .replace(/>valid<\/a> import file\./, ">válido</a>.")
+    .replace("The existing list will be replaced", "A lista atual será substituída")
+    .replace(/(T|t)itles will be marked as watched/, (m, t) => `${t === "T" ? "Os" : "os"} títulos serão marcados como vistos`)
+    .replace(/\b(diary entries|reviews|list notes|ratings|tags)\b/gi,
+      (m) => (m[0] === m[0].toUpperCase() ? up(IMPORT_ITEMS[m.toLowerCase()]) : IMPORT_ITEMS[m.toLowerCase()]))
+    .replace(/ and\b/g, " e")
+    .replace("will be added as part of this import.", "serão adicionadas nesta importação.")
+    .replace("as part of this import.", "nesta importação.");
+}
+
 const PT_PREFIXES = [
   [/^Showing matches for /, "Resultados para "],
+  [/^(No changes|You cannot import|There is nothing|The existing list|Titles will be|Diary entries|Reviews|List notes|Ratings|Tags)[\s\S]*$/,
+    importOptionsPt, "#import-options-text"],
   [/^Alternative titles: /, "Títulos alternativos: "],
   [/^Original title: /, "Título original: "],
   [/^Also known as: /, "Também conhecido como: "],
