@@ -932,8 +932,18 @@ const PT_SCOPED = [
     "Create diary entries based on watched dates": "Criar registros no diário pelas datas em que tu viu",
     "Import reviews": "Importar críticas", "Import ratings": "Importar notas", "Import tags": "Importar tags",
     "Import Titles": "Importar títulos", "View your profile": "Ver teu perfil",
-    // The progress line: "<strong>3</strong> titles", "<n> titles processed from <m> in your file."
-    title: "título", titles: "títulos", "titles processed from": "títulos processados de", "in your file.": "no teu arquivo.",
+    // The progress line: "<strong>3</strong> titles matched from <strong>9</strong> in your file.",
+    // then "<n> titles processed from <m> in your file." while saving.
+    // "matched from" is just "de": the count before it is one node, so "1 título encontrados" would show.
+    title: "título", titles: "títulos", "matched from": "de", "in your file.": "no teu arquivo.",
+    "titles processed from": "títulos processados de",
+    "Preparing account import": "Preparando a importação da conta",
+    "Preparing watchlist import": "Preparando a importação da watchlist",
+    "Preparing list import": "Preparando a importação da lista",
+    // The watchlist and list importers (/import/watchlist/, /import/list/)
+    "Add Titles To Watchlist": "Adicionar títulos à watchlist", "Return to watchlist": "Voltar para a watchlist",
+    "Import notes": "Importar anotações", "Replace existing list with imported titles": "Trocar a lista atual pelos títulos importados",
+    "Add titles to list": "Adicionar títulos à lista", "Adding titles…": "Adicionando títulos…",
   }],
   [onSettings, {
     // Header and tabs
@@ -1190,11 +1200,14 @@ const PT_PATTERNS = [
 // The importer's options line ("Titles will be marked as watched and diary entries, reviews,
 // ratings and tags will be added as part of this import. There is no undo...") is put together
 // by Letterboxd's script from the ticked boxes, so it is translated piece by piece.
-const IMPORT_ITEMS = { "diary entries": "entradas no diário", reviews: "críticas", "list notes": "notas da lista",
+const IMPORT_ITEMS = { "diary entries": "entradas no diário", reviews: "críticas", "list notes": "anotações da lista",
   ratings: "notas", tags: "tags" };
 function importOptionsPt(s) {
   const fixed = {
     "No changes will be made to your watched titles.": "Nada vai mudar nos títulos que tu viu.",
+    // The server's line before the script rewrites it
+    "Titles will be marked as watched and have dates, reviews, ratings and tags added (as applicable) as part of this import.":
+      "Os títulos serão marcados como vistos e receberão datas, críticas, notas e tags (quando houver) nesta importação.",
     "You cannot import tags by themselves. You must import them with reviews or watched dates.":
       "Não dá para importar só as tags. Elas precisam vir com críticas ou datas em que tu viu.",
   };
